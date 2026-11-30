@@ -1,0 +1,163 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+  font-family: "ajpFont";
+  src: url("/fonts/ajp/ajp-300.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ajpFont";
+  src: url("/fonts/ajp/ajp-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ajpFont";
+  src: url("/fonts/ajp/ajp-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ajpFont";
+  src: url("/fonts/ajp/ajp-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ajpFont";
+  src: url("/fonts/ajp/ajp-900.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* PADMA NEWS Classic Newspaper Identity */
+  --padma-green: #167a37;
+  --padma-green-dark: #0f5c28;
+  --padma-green-deep: #0b461f;
+  --padma-red: #dc2626;
+  --padma-red-deep: #b91c1c;
+  --padma-orange: #ea580c;
+  --paper: #ffffff;
+  --surface: #ffffff;
+  --surface-soft: #f5f7f5;
+  --surface-warm: #f7f4ec;
+  --ink: #111827;
+  --ink-soft: #4b5563;
+  --rule: #e2e6e2;
+  --font-bangla: var(--font-hind-siliguri), "ajpFont", system-ui, -apple-system, sans-serif;
+  --font-display-bn: var(--font-noto-serif-bengali), "ajpFont", Georgia, serif;
+}
+
+.dark {
+  --paper: #0b1117;
+  --surface: #121a23;
+  --surface-soft: #17212c;
+  --surface-warm: #1a232d;
+  --ink: #f3f4f6;
+  --ink-soft: #9ca3af;
+  --rule: #24303e;
+}
+
+@theme {
+  --color-padma-green: #167a37;
+  --color-padma-green-dark: #0f5c28;
+  --color-padma-red: #dc2626;
+  --color-padma-orange: #ea580c;
+  --font-bangla: var(--font-hind-siliguri), "ajpFont", system-ui, sans-serif;
+  --font-display-bn: var(--font-noto-serif-bengali), "ajpFont", Georgia, serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--paper);
+    color: var(--ink);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-bangla);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--padma-green);
+    outline-offset: 2px;
+  }
+}
+
+.font-display-bn {
+  font-family: var(--font-display-bn);
+}
+
+.site-container {
+  width: 100%;
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.padma-sec-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--padma-green);
+  margin-bottom: 0.9rem;
+}
+
+.padma-sec-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background-color: var(--padma-green);
+  color: #ffffff;
+  font-family: var(--font-display-bn);
+  font-weight: 800;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  padding: 0.35rem 0.85rem;
+  border-radius: 2px 2px 0 0;
+}
+
+.padma-sec-header.is-red {
+  border-bottom-color: var(--padma-red);
+}
+
+.padma-sec-header.is-red .padma-sec-badge {
+  background-color: var(--padma-red);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
