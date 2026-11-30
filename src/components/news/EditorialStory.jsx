@@ -88,7 +88,7 @@ export default function EditorialStory({
     return (
       <article className="group pt-3 border-t border-[#e2e6e2] dark:border-[#24303e]">
         <Link href={href} className="block">
-          <h3 className="font-display-bn text-lg font-extrabold leading-snug text-[#111827] dark:text-white group-hover:text-[#167A37] transition-colors">
+          <h3 className="font-display-bn text-[17px] font-extrabold leading-snug text-[#111827] dark:text-white group-hover:text-[#167A37] transition-colors">
             {story.title}
           </h3>
           {story.subtitle && (
@@ -96,6 +96,10 @@ export default function EditorialStory({
               {story.subtitle}
             </p>
           )}
+          <span className="mt-1 inline-flex items-center gap-1.5 text-[11px] font-bold text-[#167A37]">
+            <span>{displayCategory}</span>
+            {timeText && <span className="text-[#6b7280] font-normal">· {timeText}</span>}
+          </span>
         </Link>
       </article>
     );

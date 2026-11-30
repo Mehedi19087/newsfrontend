@@ -107,12 +107,14 @@ export default async function HomePage() {
     })),
   };
 
-  // Hero distribution: Main Lead (#0), Sub-lead (#1), Middle 6 Compact (#2..#7)
+  // Hero distribution: Main Lead (#0), Sub-leads (#1..#2), Middle 6 Compact (#3..#8)
   const heroUsed = new Set();
   const lead = articles.find((a) => a.image) || articles[0];
   if (lead) heroUsed.add(lead.id);
   const subLead = articles.find((a) => !heroUsed.has(a.id));
   if (subLead) heroUsed.add(subLead.id);
+  const subLead2 = articles.find((a) => !heroUsed.has(a.id));
+  if (subLead2) heroUsed.add(subLead2.id);
   const middleSix = articles
     .filter((a) => !heroUsed.has(a.id))
     .slice(0, 6);
@@ -134,7 +136,13 @@ export default async function HomePage() {
   const techStories = takeCategoryStories(byCategory, "tech", 5);
 
   // Right Sidebar Stacked API Sections
-  const districtStories = takeCategoryStories(byCategory, "jela-songbad", 5);
+  const districtStories = (() => {
+    const direct = takeCategoryStories(byCategory, "jela-songbad", 6);
+    if (direct.length > 0) return direct;
+    return articles
+      .filter((a) => Array.isArray(a.districts) && a.districts.length > 0)
+      .slice(0, 6);
+  })();
   const opinionStories = takeCategoryStories(byCategory, "opinion", 7);
   const photoSpotlights = (() => {
     const photoCat = takeCategoryStories(byCategory, "photostory", 4);
@@ -142,6 +150,8 @@ export default async function HomePage() {
     return articles.filter((a) => a.image && !heroUsed.has(a.id)).slice(4, 8);
   })();
   const sidebarTech = techStories.slice(0, 5);
+  const sidebarPoliticsMore = (byCategory.get("politics") || []).slice(6, 11);
+  const sidebarWorldMore = (byCategory.get("world") || []).slice(5, 10);
 
   // Video / Photo bottom showcase strictly from API articles
   const videoStories = articles.filter((a) => a.videoUrl).slice(0, 3);
@@ -190,10 +200,11 @@ export default async function HomePage() {
             {/* BAND 1: CLASSIC 3-COLUMN HERO + VIDEO/AUDIO & TABBED SIDEBAR */}
             <section aria-label="প্রধান সংবাদ" className="pb-6">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-                {/* Left Column: Main Lead + Sub-lead */}
+                {/* Left Column: Main Lead + Sub-leads */}
                 <div className="lg:col-span-4 space-y-3.5">
                   {lead && <EditorialStory story={lead} variant="lead" summary priority />}
                   {subLead && <EditorialStory story={subLead} variant="sublead" />}
+                  {subLead2 && <EditorialStory story={subLead2} variant="sublead" />}
                 </div>
 
                 {/* Middle Column: 6 Compact Horizontal Stories */}
@@ -399,6 +410,44 @@ export default async function HomePage() {
                       {sidebarTech.map((story) => (
                         <EditorialStory
                           key={`${story.id}-sb`}
+                          story={story}
+                          variant="compactThumb"
+                        />
+                      ))}
+                    </div>
+                  </section>
+                )}
+
+                {/* রাজনীতি আরও */}
+                {sidebarPoliticsMore.length > 0 && (
+                  <section aria-label="রাজনীতি আরও">
+                    <SectionHeader
+                      title={`${catName("politics", "রাজনীতি")} শীর্ষ`}
+                      href="/category/politics"
+                    />
+                    <div className="divide-y divide-[#e5e7eb] dark:divide-[#24303e]">
+                      {sidebarPoliticsMore.map((story) => (
+                        <EditorialStory
+                          key={`${story.id}-pol-sb`}
+                          story={story}
+                          variant="compactThumb"
+                        />
+                      ))}
+                    </div>
+                  </section>
+                )}
+
+                {/* আন্তর্জাতিক আরও */}
+                {sidebarWorldMore.length > 0 && (
+                  <section aria-label="আন্তর্জাতিক আরও">
+                    <SectionHeader
+                      title={`${catName("world", "আন্তর্জাতিক")} শীর্ষ`}
+                      href="/category/world"
+                    />
+                    <div className="divide-y divide-[#e5e7eb] dark:divide-[#24303e]">
+                      {sidebarWorldMore.map((story) => (
+                        <EditorialStory
+                          key={`${story.id}-wld-sb`}
                           story={story}
                           variant="compactThumb"
                         />
