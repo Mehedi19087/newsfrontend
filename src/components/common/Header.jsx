@@ -223,7 +223,7 @@ export default function Header({ showTicker = false }) {
             <img
               src={BRAND.logoPath}
               alt={`${BRAND.name} (${BRAND.banglaName})`}
-              className="h-12 sm:h-16 w-auto object-contain"
+              className="h-11 sm:h-14 w-auto object-contain rounded dark:bg-white dark:px-2 dark:py-1"
             />
             <span className="mt-0.5 text-[11px] font-bold tracking-wide text-[#4b5563] dark:text-gray-400">
               {BRAND.domainLabel} · {BRAND.tagline}

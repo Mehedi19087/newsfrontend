@@ -103,8 +103,8 @@ const organizationSchema = {
       logo: {
         "@type": "ImageObject",
         url: `${SITE_URL}${BRAND.logoPath}`,
-        width: 1024,
-        height: 522,
+        width: 283,
+        height: 92,
       },
       image: `${SITE_URL}${BRAND.ogImagePath}`,
       contactPoint: {
