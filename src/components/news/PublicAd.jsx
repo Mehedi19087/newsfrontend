@@ -46,12 +46,12 @@ export default function PublicAd({ slot = "BANNER_TOP" }) {
       aria-label="Advertisement"
       className={`public-ad ${
         isBanner
-          ? "w-full border-b border-[#DCD8CE] bg-[#F3EFE6]/70 py-3"
-          : "my-4 border border-[#DCD8CE] bg-white p-3"
+          ? "w-full border-b border-[#e2e6e2] dark:border-[#24303e] bg-[#f8faf8]/70 dark:bg-[#121a23] py-3"
+          : "my-4 border border-[#e2e6e2] dark:border-[#24303e] bg-white dark:bg-[#121a23] p-3"
       }`}
     >
       <div className={isBanner ? "site-container flex flex-col items-center" : "flex flex-col items-center"}>
-        <span className="mb-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#7A756B]">
+        <span className="mb-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#7A756B] dark:text-gray-400">
           Advertisement
         </span>
         <a

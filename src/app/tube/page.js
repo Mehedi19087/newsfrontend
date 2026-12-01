@@ -42,10 +42,10 @@ export default function TubePage() {
             <div>
               <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase text-[#34D399]">
                 <Film className="h-4 w-4 text-[#F42A41]" />
-                বিটিএন মাল্টিমিডিয়া
+                পদ্মা মাল্টিমিডিয়া
               </span>
               <h1 className="mt-1 font-display-bn text-3xl font-black text-white">
-                বিটিএন মাল্টিমিডিয়া · ভিডিও
+                পদ্মা মাল্টিমিডিয়া · ভিডিও
               </h1>
             </div>
 

@@ -90,6 +90,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
 
   button {
@@ -153,6 +154,43 @@
   background-color: var(--padma-red);
 }
 
+/* Audio Progress Slider */
+.polymath-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.polymath-range::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.polymath-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #dc2626;
+  border: 2px solid #ffffff;
+  margin-top: -4.5px;
+}
+
+/* Article Long-Read Bangla Prose (Used by Font Size +/- controls) */
+.journal-article-body {
+  font-family: var(--font-display-bn);
+  font-size: 19px;
+  line-height: 1.9;
+  color: var(--ink);
+}
+
+.journal-article-body p + p {
+  margin-top: 1.25em;
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -160,4 +198,18 @@
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+@media print {
+  header,
+  footer,
+  .no-print,
+  .public-ad {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
 }

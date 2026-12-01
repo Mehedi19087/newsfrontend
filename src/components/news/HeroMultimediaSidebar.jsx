@@ -201,7 +201,7 @@ export default function HeroMultimediaSidebar({ articles = [] }) {
                 href={`/news/${encodeURIComponent(story.id)}`}
                 className="flex items-start gap-2 text-[13px] font-bold leading-snug text-[#111827] dark:text-gray-100 hover:text-[#167A37] transition-colors"
               >
-                <span className="shrink-0 font-extrabold text-[#167A37]">
+                <span className="shrink-0 font-extrabold text-[#167A37] dark:text-[#4ade80]">
                   {toBanglaDigits(idx + 1)}.
                 </span>
                 <span className="line-clamp-2">{story.title}</span>

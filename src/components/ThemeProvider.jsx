@@ -2,8 +2,14 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 
-const ThemeContext = createContext({ dark: false, toggle: () => {} });
-const KEY = "btn_theme_mode";
+const ThemeContext = createContext({
+  dark: false,
+  theme: "light",
+  toggle: () => {},
+  toggleTheme: () => {},
+});
+
+const KEY = "padma_theme_mode";
 
 export function ThemeProvider({ children }) {
   const [dark, setDark] = useState(false);
@@ -16,6 +22,7 @@ export function ThemeProvider({ children }) {
       saved = false;
     }
     document.documentElement.classList.toggle("dark", saved);
+    document.documentElement.style.colorScheme = saved ? "dark" : "light";
     Promise.resolve().then(() => setDark(saved));
   }, []);
 
@@ -23,6 +30,7 @@ export function ThemeProvider({ children }) {
     setDark((prev) => {
       const next = !prev;
       document.documentElement.classList.toggle("dark", next);
+      document.documentElement.style.colorScheme = next ? "dark" : "light";
       try {
         localStorage.setItem(KEY, next ? "dark" : "light");
       } catch {
@@ -32,7 +40,18 @@ export function ThemeProvider({ children }) {
     });
   };
 
-  return <ThemeContext.Provider value={{ dark, toggle }}>{children}</ThemeContext.Provider>;
+  return (
+    <ThemeContext.Provider
+      value={{
+        dark,
+        theme: dark ? "dark" : "light",
+        toggle,
+        toggleTheme: toggle,
+      }}
+    >
+      {children}
+    </ThemeContext.Provider>
+  );
 }
 
 export function useTheme() {

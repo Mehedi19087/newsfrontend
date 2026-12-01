@@ -252,14 +252,14 @@ export default function Header({ showTicker = false }) {
           aria-label="মূল বিভাগসমূহ"
           className="border-t-2 border-t-[#167A37] border-b border-b-[#e2e6e2] dark:border-b-[#24303e] bg-white dark:bg-[#121a23]"
         >
-          <div className="site-container flex items-center justify-between gap-2">
+          <div ref={divisionRef} className="site-container relative flex items-center justify-between gap-2">
             <div className="flex items-center gap-0.5 overflow-x-auto no-scrollbar py-1">
               <Link
                 href="/"
                 className={`shrink-0 px-3.5 py-1.5 text-[14px] font-extrabold rounded-xs transition-colors ${
                   pathname === "/"
                     ? "bg-[#167A37] text-white"
-                    : "text-[#111827] dark:text-gray-100 hover:bg-[#167A37]/10 hover:text-[#167A37]"
+                    : "text-[#111827] dark:text-gray-100 hover:bg-[#167A37]/10 hover:text-[#167A37] dark:hover:text-[#4ade80]"
                 }`}
               >
                 প্রচ্ছদ
@@ -269,76 +269,23 @@ export default function Header({ showTicker = false }) {
                 const isActive =
                   pathname === item.href ||
                   pathname.startsWith(`${item.href}/`);
-                const isDistrictMenu =
-                  item.slug === "bangladesh" || item.slug === "jela-songbad";
 
-                if (isDistrictMenu && item.slug === "jela-songbad") {
+                if (item.slug === "jela-songbad") {
                   return (
-                    <div
+                    <button
                       key={item.slug}
-                      ref={divisionRef}
-                      className="relative shrink-0"
+                      type="button"
+                      aria-expanded={divisionOpen}
+                      onClick={() => setDivisionOpen((o) => !o)}
+                      className={`shrink-0 inline-flex items-center gap-1 px-3 py-1.5 text-[14px] font-bold rounded-xs transition-colors ${
+                        isActive || divisionOpen
+                          ? "bg-[#167A37] text-white"
+                          : "text-[#111827] dark:text-gray-100 hover:bg-[#167A37]/10 hover:text-[#167A37] dark:hover:text-[#4ade80]"
+                      }`}
                     >
-                      <button
-                        type="button"
-                        onClick={() => setDivisionOpen((o) => !o)}
-                        className={`inline-flex items-center gap-1 px-3 py-1.5 text-[14px] font-bold rounded-xs transition-colors ${
-                          isActive || divisionOpen
-                            ? "bg-[#167A37] text-white"
-                            : "text-[#111827] dark:text-gray-100 hover:bg-[#167A37]/10 hover:text-[#167A37]"
-                        }`}
-                      >
-                        <span>{item.label}</span>
-                        <ChevronDown className="h-3.5 w-3.5" />
-                      </button>
-
-                      {divisionOpen && (
-                        <div className="fixed sm:absolute left-4 right-4 sm:left-0 sm:right-auto top-32 sm:top-full mt-1 w-auto sm:w-[440px] rounded-lg border border-[#d1d5db] dark:border-[#24303e] bg-white dark:bg-[#121a23] p-4 shadow-xl z-50">
-                          <div className="flex items-center justify-between border-b border-[#e5e7eb] dark:border-[#24303e] pb-2 mb-3">
-                            <span className="text-xs font-extrabold text-[#167A37]">
-                              বিভাগ ও ৬৪ জেলার সংবাদ
-                            </span>
-                            <Link
-                              href="/category/jela-songbad"
-                              onClick={() => setDivisionOpen(false)}
-                              className="text-xs font-bold text-[#DC2626] hover:underline"
-                            >
-                              সব জেলা দেখুন →
-                            </Link>
-                          </div>
-                          <div className="flex flex-wrap gap-1.5 mb-3">
-                            {DIVISIONS.map((div) => (
-                              <button
-                                key={div.id}
-                                type="button"
-                                onClick={() => setActiveDivision(div.id)}
-                                className={`rounded px-2.5 py-1 text-xs font-bold transition-colors ${
-                                  activeDivision === div.id
-                                    ? "bg-[#167A37] text-white"
-                                    : "bg-[#f3f5f3] dark:bg-[#17212c] text-[#374151] dark:text-gray-200 hover:bg-[#167A37]/15"
-                                }`}
-                              >
-                                {div.name}
-                              </button>
-                            ))}
-                          </div>
-                          <div className="grid grid-cols-3 gap-1.5 max-h-44 overflow-y-auto">
-                            {divisionDistricts.map((dist) => (
-                              <Link
-                                key={dist.slug}
-                                href={`/category/jela-songbad?division=${encodeURIComponent(
-                                  activeDivision
-                                )}&district=${encodeURIComponent(dist.slug)}`}
-                                onClick={() => setDivisionOpen(false)}
-                                className="rounded border border-[#e5e7eb] dark:border-[#24303e] px-2 py-1 text-xs font-semibold text-[#111827] dark:text-gray-100 hover:border-[#167A37] hover:text-[#167A37] transition-colors truncate"
-                              >
-                                {dist.name}
-                              </Link>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-                    </div>
+                      <span>{item.label}</span>
+                      <ChevronDown className="h-3.5 w-3.5" />
+                    </button>
                   );
                 }
 
@@ -349,7 +296,7 @@ export default function Header({ showTicker = false }) {
                     className={`shrink-0 px-3 py-1.5 text-[14px] font-bold rounded-xs transition-colors ${
                       isActive
                         ? "bg-[#167A37] text-white"
-                        : "text-[#111827] dark:text-gray-100 hover:bg-[#167A37]/10 hover:text-[#167A37]"
+                        : "text-[#111827] dark:text-gray-100 hover:bg-[#167A37]/10 hover:text-[#167A37] dark:hover:text-[#4ade80]"
                     }`}
                   >
                     {item.label}
@@ -357,6 +304,53 @@ export default function Header({ showTicker = false }) {
                 );
               })}
             </div>
+
+            {divisionOpen && (
+              <div className="absolute left-4 right-4 sm:left-4 sm:right-auto top-full mt-1 w-auto sm:w-[440px] rounded-lg border border-[#d1d5db] dark:border-[#24303e] bg-white dark:bg-[#121a23] p-4 shadow-2xl z-50">
+                <div className="flex items-center justify-between border-b border-[#e5e7eb] dark:border-[#24303e] pb-2 mb-3">
+                  <span className="text-xs font-extrabold text-[#167A37] dark:text-[#4ade80]">
+                    বিভাগ ও ৬৪ জেলার সংবাদ
+                  </span>
+                  <Link
+                    href="/category/jela-songbad"
+                    onClick={() => setDivisionOpen(false)}
+                    className="text-xs font-bold text-[#DC2626] dark:text-[#f87171] hover:underline"
+                  >
+                    সব জেলা দেখুন →
+                  </Link>
+                </div>
+                <div className="flex flex-wrap gap-1.5 mb-3">
+                  {DIVISIONS.map((div) => (
+                    <button
+                      key={div.id}
+                      type="button"
+                      onClick={() => setActiveDivision(div.id)}
+                      className={`rounded px-2.5 py-1 text-xs font-bold transition-colors ${
+                        activeDivision === div.id
+                          ? "bg-[#167A37] text-white"
+                          : "bg-[#f3f5f3] dark:bg-[#17212c] text-[#374151] dark:text-gray-200 hover:bg-[#167A37]/15"
+                      }`}
+                    >
+                      {div.name}
+                    </button>
+                  ))}
+                </div>
+                <div className="grid grid-cols-3 gap-1.5 max-h-48 overflow-y-auto">
+                  {divisionDistricts.map((dist) => (
+                    <Link
+                      key={dist.slug}
+                      href={`/category/jela-songbad?division=${encodeURIComponent(
+                        activeDivision
+                      )}&district=${encodeURIComponent(dist.slug)}`}
+                      onClick={() => setDivisionOpen(false)}
+                      className="rounded border border-[#e5e7eb] dark:border-[#24303e] px-2 py-1 text-xs font-semibold text-[#111827] dark:text-gray-100 hover:border-[#167A37] hover:text-[#167A37] dark:hover:text-[#4ade80] transition-colors truncate"
+                    >
+                      {dist.name}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
 
             <div className="hidden md:flex items-center gap-1.5 shrink-0">
               <button

@@ -70,7 +70,7 @@ export default function EditorialStory({
               </div>
             )}
           </div>
-          <h2 className="mt-2.5 font-display-bn text-xl sm:text-[23px] font-extrabold leading-snug text-[#111827] dark:text-white group-hover:text-[#167A37] transition-colors">
+          <h2 className="mt-2.5 font-display-bn text-xl sm:text-[23px] font-extrabold leading-snug text-[#111827] dark:text-white group-hover:text-[#167A37] dark:group-hover:text-[#4ade80] transition-colors">
             {story.title}
           </h2>
           {summary && story.subtitle && (
@@ -88,7 +88,7 @@ export default function EditorialStory({
     return (
       <article className="group pt-3 border-t border-[#e2e6e2] dark:border-[#24303e]">
         <Link href={href} className="block">
-          <h3 className="font-display-bn text-[17px] font-extrabold leading-snug text-[#111827] dark:text-white group-hover:text-[#167A37] transition-colors">
+          <h3 className="font-display-bn text-[17px] font-extrabold leading-snug text-[#111827] dark:text-white group-hover:text-[#167A37] dark:group-hover:text-[#4ade80] transition-colors">
             {story.title}
           </h3>
           {story.subtitle && (
@@ -96,9 +96,9 @@ export default function EditorialStory({
               {story.subtitle}
             </p>
           )}
-          <span className="mt-1 inline-flex items-center gap-1.5 text-[11px] font-bold text-[#167A37]">
+          <span className="mt-1 inline-flex items-center gap-1.5 text-[11px] font-bold text-[#167A37] dark:text-[#4ade80]">
             <span>{displayCategory}</span>
-            {timeText && <span className="text-[#6b7280] font-normal">· {timeText}</span>}
+            {timeText && <span className="text-[#6b7280] dark:text-gray-400 font-normal">· {timeText}</span>}
           </span>
         </Link>
       </article>
@@ -114,7 +114,7 @@ export default function EditorialStory({
             <StoryThumb src={story.image} alt={story.title} />
           </div>
           <div className="min-w-0 flex-1">
-            <h3 className="font-display-bn text-[13.5px] font-bold leading-snug text-[#111827] dark:text-gray-100 group-hover:text-[#167A37] line-clamp-3 transition-colors">
+            <h3 className="font-display-bn text-[13.5px] font-bold leading-snug text-[#111827] dark:text-gray-100 group-hover:text-[#167A37] dark:group-hover:text-[#4ade80] line-clamp-3 transition-colors">
               {story.title}
             </h3>
           </div>
@@ -138,7 +138,7 @@ export default function EditorialStory({
             >
               {displayCategory}
             </span>
-            <h3 className="mt-0.5 font-display-bn text-[15px] font-bold leading-snug text-[#111827] dark:text-gray-100 group-hover:text-[#167A37] line-clamp-2 transition-colors">
+            <h3 className="mt-0.5 font-display-bn text-[15px] font-bold leading-snug text-[#111827] dark:text-gray-100 group-hover:text-[#167A37] dark:group-hover:text-[#4ade80] line-clamp-2 transition-colors">
               {story.title}
             </h3>
             {timeText && (
@@ -158,7 +158,7 @@ export default function EditorialStory({
     return (
       <article className="group py-2 first:pt-0 last:pb-0">
         <Link href={href} className="block">
-          <h3 className="font-display-bn text-[14px] font-bold leading-snug text-[#111827] dark:text-gray-100 group-hover:text-[#167A37] line-clamp-2 transition-colors">
+          <h3 className="font-display-bn text-[14px] font-bold leading-snug text-[#111827] dark:text-gray-100 group-hover:text-[#167A37] dark:group-hover:text-[#4ade80] line-clamp-2 transition-colors">
             {story.title}
           </h3>
           {timeText && (
@@ -183,7 +183,7 @@ export default function EditorialStory({
             </span>
           )}
         </div>
-        <h3 className="mt-2 font-display-bn text-[14.5px] sm:text-[15px] font-bold leading-snug text-[#111827] dark:text-gray-100 group-hover:text-[#167A37] line-clamp-2 transition-colors">
+        <h3 className="mt-2 font-display-bn text-[14.5px] sm:text-[15px] font-bold leading-snug text-[#111827] dark:text-gray-100 group-hover:text-[#167A37] dark:group-hover:text-[#4ade80] line-clamp-2 transition-colors">
           {story.title}
         </h3>
         {summary && story.subtitle && (

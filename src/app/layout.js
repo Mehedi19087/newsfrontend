@@ -145,6 +145,14 @@ export default async function RootLayout({ children }) {
       className={`${hindSiliguri.variable} ${notoSerifBengali.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(localStorage.getItem('padma_theme_mode')==='dark'){document.documentElement.classList.add('dark');document.documentElement.style.colorScheme='dark';}}catch(e){}",
+          }}
+        />
+      </head>
       <body className="min-h-screen flex flex-col bg-white dark:bg-[#0b1117] text-[#111827] dark:text-gray-100 antialiased">
         <JsonLd data={organizationSchema} />
         <ThemeProvider>
