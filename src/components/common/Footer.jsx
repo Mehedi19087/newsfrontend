@@ -135,7 +135,7 @@ export default function Footer() {
         type="button"
         onClick={scrollToTop}
         aria-label="উপরে ফিরে যান"
-        className={`fixed bottom-5 right-5 z-30 flex h-9 w-9 items-center justify-center rounded-md bg-[#167A37] hover:bg-[#DC2626] text-white shadow-lg ring-1 ring-white/25 transition-all duration-200 ${
+        className={`fixed bottom-16 right-4 z-30 flex h-9 w-9 items-center justify-center rounded-md bg-[#167A37] hover:bg-[#DC2626] text-white shadow-lg ring-1 ring-white/25 transition-all duration-200 ${
           showTop
             ? "opacity-100 translate-y-0 pointer-events-auto"
             : "opacity-0 translate-y-3 pointer-events-none"
