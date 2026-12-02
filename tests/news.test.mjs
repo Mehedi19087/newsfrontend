@@ -64,7 +64,7 @@ test('dataset follows pagination, sends the portal header, and excludes drafts',
   requests.push({url,options});
   if(url.includes('/categories/'))return json([category]);
   if(url.includes('page=2'))return json({results:[{...article,id:2,slug:'draft',status:'DRAFT'}],next:null});
-  return json({results:[article],next:'https://newspaper-web-production.up.railway.app/api/news/articles/?page=2'});
+  return json({results:[article],next:'https://newspaper.167.86.79.144.sslip.io/api/news/articles/?page=2'});
  });
  const data=await getNewsDataset();
  assert.equal(data.error,false);assert.equal(data.articles.length,1);assert.equal(data.categories[0].slug,'business');

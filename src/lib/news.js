@@ -4,7 +4,7 @@ import { categoryOrder } from "./navigation.js";
 
 export const API_BASE = (
   process.env.NEWS_API_BASE_URL ||
-  "https://newspaper-web-production.up.railway.app"
+  "https://newspaper.167.86.79.144.sslip.io"
 ).replace(/\/+$/, "");
 
 export const TENANT_SLUG = process.env.NEWS_TENANT_SLUG || "padmanews";

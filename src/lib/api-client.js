@@ -4,7 +4,7 @@
 export const API_BASE = (
   process.env.NEXT_PUBLIC_NEWS_API_BASE_URL ||
   process.env.NEWS_API_BASE_URL ||
-  "https://newspaper-web-production.up.railway.app"
+  "https://newspaper.167.86.79.144.sslip.io"
 ).replace(/\/+$/, "");
 
 export const TENANT_SLUG =
