@@ -30,8 +30,8 @@ export default async function PhotostoryPage() {
     <>
       <Header />
       <main className="flex-1 site-container py-8">
-        <div className="border-t-4 border-t-[#006A4E] border-b border-b-[#e2e0d8] dark:border-b-[#24303e] pt-3 pb-4 mb-6">
-          <div className="flex items-center gap-2 text-xs font-extrabold text-[#F42A41] uppercase">
+        <div className="border-t-4 border-t-[#167A37] border-b border-b-[#e2e0d8] dark:border-b-[#24303e] pt-3 pb-4 mb-6">
+          <div className="flex items-center gap-2 text-xs font-extrabold text-[#DC2626] uppercase">
             <Camera className="h-4 w-4" />
             ফটো গ্যালারি
           </div>
@@ -64,7 +64,7 @@ export default async function PhotostoryPage() {
                     />
                   </div>
                   <div className="p-3.5">
-                    <p className="font-display-bn text-sm font-bold leading-snug line-clamp-2 group-hover:text-[#006A4E] dark:group-hover:text-[#34D399]">
+                    <p className="font-display-bn text-sm font-bold leading-snug line-clamp-2 group-hover:text-[#167A37] dark:group-hover:text-[#34D399]">
                       {story.title}
                     </p>
                   </div>

@@ -145,7 +145,7 @@ export default function UsersManagementPage() {
         <Button
           variant="default"
           size="sm"
-          className="bg-[#006A4E] hover:bg-[#004D38]"
+          className="bg-[#167A37] hover:bg-[#0F5C28]"
           onClick={() => setCreateDialogOpen(true)}
         >
           <UserPlus className="w-4 h-4" />
@@ -304,7 +304,7 @@ export default function UsersManagementPage() {
             >
               Cancel
             </Button>
-            <Button type="submit" disabled={creating} className="bg-[#006A4E] hover:bg-[#004D38]">
+            <Button type="submit" disabled={creating} className="bg-[#167A37] hover:bg-[#0F5C28]">
               {creating ? "Creating…" : "Create User"}
             </Button>
           </div>

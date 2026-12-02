@@ -43,7 +43,7 @@ export default function ArchiveView({
 
   return (
     <div className="site-container py-6 sm:py-8">
-      <div className="border-t-4 border-t-[#006A4E] border-b border-b-[#e2e0d8] dark:border-b-[#24303e] pt-3 pb-4 mb-6">
+      <div className="border-t-4 border-t-[#167A37] border-b border-b-[#e2e0d8] dark:border-b-[#24303e] pt-3 pb-4 mb-6">
         <h1 className="font-display-bn text-3xl sm:text-4xl font-black text-[#111827] dark:text-white">
           {heading}
         </h1>
@@ -53,7 +53,7 @@ export default function ArchiveView({
       {/* Filter Toolbar */}
       <div className="mb-7 rounded-xl border border-[#e2e0d8] dark:border-[#24303e] bg-white dark:bg-[#121a23] p-4 grid grid-cols-1 md:grid-cols-12 gap-3 items-center shadow-xs">
         <div className="md:col-span-5 relative">
-          <Search className="h-4 w-4 text-[#006A4E] absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="h-4 w-4 text-[#167A37] absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="search"
             value={query}
@@ -62,12 +62,12 @@ export default function ArchiveView({
               setVisible(16);
             }}
             placeholder="কীওয়ার্ড বা শিরোনাম লিখুন..."
-            className="w-full rounded-lg border border-[#e2e0d8] dark:border-[#24303e] bg-[#faf9f5] dark:bg-[#17212c] pl-9 pr-3 py-2 text-sm focus:outline-none focus:border-[#006A4E]"
+            className="w-full rounded-lg border border-[#e2e0d8] dark:border-[#24303e] bg-[#faf9f5] dark:bg-[#17212c] pl-9 pr-3 py-2 text-sm focus:outline-none focus:border-[#167A37]"
           />
         </div>
 
         <div className="md:col-span-3 relative">
-          <Filter className="h-4 w-4 text-[#006A4E] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Filter className="h-4 w-4 text-[#167A37] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <select
             value={category}
             onChange={(e) => {
@@ -75,7 +75,7 @@ export default function ArchiveView({
               setVisible(16);
             }}
             aria-label="বিভাগ"
-            className="w-full rounded-lg border border-[#e2e0d8] dark:border-[#24303e] bg-[#faf9f5] dark:bg-[#17212c] pl-9 pr-3 py-2 text-sm focus:outline-none focus:border-[#006A4E]"
+            className="w-full rounded-lg border border-[#e2e0d8] dark:border-[#24303e] bg-[#faf9f5] dark:bg-[#17212c] pl-9 pr-3 py-2 text-sm focus:outline-none focus:border-[#167A37]"
           >
             <option value="">সকল বিভাগ</option>
             {categories.map((c) => (
@@ -87,7 +87,7 @@ export default function ArchiveView({
         </div>
 
         <div className="md:col-span-3 relative">
-          <Calendar className="h-4 w-4 text-[#006A4E] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Calendar className="h-4 w-4 text-[#167A37] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="date"
             value={date}
@@ -96,7 +96,7 @@ export default function ArchiveView({
               setVisible(16);
             }}
             aria-label="তারিখ"
-            className="w-full rounded-lg border border-[#e2e0d8] dark:border-[#24303e] bg-[#faf9f5] dark:bg-[#17212c] pl-9 pr-3 py-2 text-sm focus:outline-none focus:border-[#006A4E]"
+            className="w-full rounded-lg border border-[#e2e0d8] dark:border-[#24303e] bg-[#faf9f5] dark:bg-[#17212c] pl-9 pr-3 py-2 text-sm focus:outline-none focus:border-[#167A37]"
           />
         </div>
 
@@ -105,7 +105,7 @@ export default function ArchiveView({
             type="button"
             onClick={reset}
             title="ফিল্টার রিসেট করুন"
-            className="w-full md:w-auto inline-flex items-center justify-center gap-1 rounded-lg border border-[#e2e0d8] dark:border-[#24303e] px-3 py-2 text-xs font-bold hover:border-[#F42A41] hover:text-[#F42A41] transition-colors"
+            className="w-full md:w-auto inline-flex items-center justify-center gap-1 rounded-lg border border-[#e2e0d8] dark:border-[#24303e] px-3 py-2 text-xs font-bold hover:border-[#DC2626] hover:text-[#DC2626] transition-colors"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             <span className="md:hidden">রিসেট</span>
@@ -134,7 +134,7 @@ export default function ArchiveView({
               <button
                 type="button"
                 onClick={() => setVisible((v) => v + 16)}
-                className="rounded-lg bg-[#006A4E] px-6 py-2.5 text-sm font-extrabold text-white hover:bg-[#004D38] transition-colors"
+                className="rounded-lg bg-[#167A37] px-6 py-2.5 text-sm font-extrabold text-white hover:bg-[#0F5C28] transition-colors"
               >
                 আরও সংবাদ দেখুন ({toBanglaDigits(filtered.length - visible)}টি বাকি)
               </button>

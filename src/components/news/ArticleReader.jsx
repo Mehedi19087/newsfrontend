@@ -144,7 +144,7 @@ export default function ArticleReader({
       {/* Audio News Studio Bar (Bangladesh Flag Green + Crimson Accent) */}
       <section
         aria-label="অডিও সংবাদ"
-        className="rounded-xl border border-[#006A4E] bg-gradient-to-r from-[#022C22] via-[#004D38] to-[#022C22] text-white p-4 sm:p-5 shadow-sm"
+        className="rounded-xl border border-[#167A37] bg-gradient-to-r from-[#022C22] via-[#0F5C28] to-[#022C22] text-white p-4 sm:p-5 shadow-sm"
       >
         {url && (
           <audio
@@ -181,7 +181,7 @@ export default function ArticleReader({
             onClick={toggle}
             disabled={!url}
             aria-label={playing ? "অডিও বিরতি" : "অডিও শুনুন"}
-            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#F42A41] text-white shadow-md transition hover:scale-105 hover:bg-[#dc2626] disabled:opacity-40"
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#DC2626] text-white shadow-md transition hover:scale-105 hover:bg-[#dc2626] disabled:opacity-40"
           >
             {playing ? (
               <Pause className="h-5 w-5 fill-current" />
@@ -241,7 +241,7 @@ export default function ArticleReader({
       {/* Collapsible AI Summary Card — সংবাদটি এক নজরে */}
       <section
         aria-label="সংবাদটি এক নজরে"
-        className="rounded-xl border border-[#e2e0d8] dark:border-[#24303e] border-l-4 border-l-[#006A4E] bg-[#ECFDF5]/60 dark:bg-[#121a23] overflow-hidden"
+        className="rounded-xl border border-[#e2e0d8] dark:border-[#24303e] border-l-4 border-l-[#167A37] bg-[#ECFDF5]/60 dark:bg-[#121a23] overflow-hidden"
       >
         <button
           type="button"
@@ -251,11 +251,11 @@ export default function ArticleReader({
           className="flex w-full items-center justify-between gap-3 px-4 sm:px-5 py-3.5 text-left hover:bg-[#ECFDF5] dark:hover:bg-[#17212c] transition-colors"
         >
           <span className="flex items-center gap-3 min-w-0">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#006A4E] text-[#FFE500]">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#167A37] text-[#FFE500]">
               <Sparkles className="h-4 w-4" />
             </span>
             <span className="min-w-0">
-              <span className="block text-[11px] font-extrabold uppercase tracking-wider text-[#006A4E] dark:text-[#34D399]">
+              <span className="block text-[11px] font-extrabold uppercase tracking-wider text-[#167A37] dark:text-[#34D399]">
                 AI সারসংক্ষেপ
               </span>
               <span className="block font-display-bn text-base sm:text-lg font-extrabold text-[#111827] dark:text-white">
@@ -264,7 +264,7 @@ export default function ArticleReader({
             </span>
           </span>
           <ChevronDown
-            className={`h-5 w-5 text-[#006A4E] dark:text-[#34D399] transition-transform ${
+            className={`h-5 w-5 text-[#167A37] dark:text-[#34D399] transition-transform ${
               expanded ? "rotate-180" : ""
             }`}
           />
@@ -282,7 +282,7 @@ export default function ArticleReader({
                     key={idx}
                     className="flex items-start gap-2.5 text-[15px] leading-relaxed text-[#1f2937] dark:text-gray-200"
                   >
-                    <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#006A4E] text-white">
+                    <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#167A37] text-white">
                       <Check className="h-3 w-3" />
                     </span>
                     <span>{point}</span>

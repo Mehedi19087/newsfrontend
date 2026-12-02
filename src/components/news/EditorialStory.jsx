@@ -51,7 +51,7 @@ export default function EditorialStory({
   // 1. Main Hero Lead (Big Image + Headline + Excerpt)
   if (variant === "lead") {
     return (
-      <article className="group bg-white dark:bg-[#121a23]">
+      <article className="group">
         <Link href={href} className="block">
           <div className="relative overflow-hidden rounded-sm">
             <StoryThumb src={story.image} alt={story.title} priority={priority} />
@@ -78,6 +78,10 @@ export default function EditorialStory({
               {story.subtitle}
             </p>
           )}
+          <span className="mt-1.5 inline-flex items-center gap-1.5 text-[11px] font-bold text-[#167A37] dark:text-[#4ade80]">
+            <span>{displayCategory}</span>
+            {timeText && <span className="text-[#6b7280] dark:text-gray-400 font-normal">· {timeText}</span>}
+          </span>
         </Link>
       </article>
     );
@@ -189,6 +193,12 @@ export default function EditorialStory({
         {summary && story.subtitle && (
           <p className="mt-1 text-[13px] leading-relaxed text-[#4b5563] dark:text-gray-300 line-clamp-2">
             {story.subtitle}
+          </p>
+        )}
+        {timeText && (
+          <p className="mt-1 flex items-center gap-1 text-[11px] text-[#6b7280] dark:text-gray-400">
+            <Clock className="h-3 w-3 shrink-0 text-[#167A37] dark:text-[#4ade80]" />
+            <span>{timeText}</span>
           </p>
         )}
       </Link>

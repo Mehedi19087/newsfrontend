@@ -30,7 +30,7 @@ export default function NewsSidebar({ articles = [] }) {
             onClick={() => setTab("popular")}
             className={`flex items-center justify-center gap-1.5 py-3 text-sm font-extrabold border-b-[3px] transition-colors ${
               tab === "popular"
-                ? "border-b-[#F42A41] bg-white dark:bg-[#121a23] text-[#F42A41]"
+                ? "border-b-[#DC2626] bg-white dark:bg-[#121a23] text-[#DC2626]"
                 : "border-b-transparent text-[#4b5563] dark:text-gray-400 hover:text-[#111827] dark:hover:text-white"
             }`}
           >
@@ -42,7 +42,7 @@ export default function NewsSidebar({ articles = [] }) {
             onClick={() => setTab("latest")}
             className={`flex items-center justify-center gap-1.5 py-3 text-sm font-extrabold border-b-[3px] transition-colors ${
               tab === "latest"
-                ? "border-b-[#006A4E] bg-white dark:bg-[#121a23] text-[#006A4E] dark:text-[#34D399]"
+                ? "border-b-[#167A37] bg-white dark:bg-[#121a23] text-[#167A37] dark:text-[#34D399]"
                 : "border-b-transparent text-[#4b5563] dark:text-gray-400 hover:text-[#111827] dark:hover:text-white"
             }`}
           >
@@ -94,10 +94,10 @@ export default function NewsSidebar({ articles = [] }) {
                       />
                     </div>
                   ) : (
-                    <span className="mt-2 h-2 w-2 rounded-full bg-[#006A4E] shrink-0" />
+                    <span className="mt-2 h-2 w-2 rounded-full bg-[#167A37] shrink-0" />
                   )}
                   <div className="min-w-0 flex-1">
-                    <h4 className="text-[14px] font-bold leading-snug text-[#111827] dark:text-gray-100 group-hover:text-[#006A4E] dark:group-hover:text-[#34D399] line-clamp-2 transition-colors">
+                    <h4 className="text-[14px] font-bold leading-snug text-[#111827] dark:text-gray-100 group-hover:text-[#167A37] dark:group-hover:text-[#34D399] line-clamp-2 transition-colors">
                       {story.title}
                     </h4>
                     <p className="mt-1 text-[11px] text-[#6b7280] dark:text-gray-400">
@@ -113,7 +113,7 @@ export default function NewsSidebar({ articles = [] }) {
         <div className="border-t border-[#eceae2] dark:border-[#24303e] bg-[#faf9f5] dark:bg-[#17212c] px-4 py-2.5 text-center">
           <Link
             href="/archive"
-            className="inline-flex items-center gap-1 text-xs font-extrabold text-[#006A4E] dark:text-[#34D399] hover:text-[#F42A41] transition-colors"
+            className="inline-flex items-center gap-1 text-xs font-extrabold text-[#167A37] dark:text-[#34D399] hover:text-[#DC2626] transition-colors"
           >
             <span>সকল সর্বশেষ সংবাদ দেখুন</span>
             <ArrowRight className="h-3.5 w-3.5" />

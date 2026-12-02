@@ -56,7 +56,7 @@ export default function TrafficReferrersAnalyticsPage() {
                 </div>
                 <div className="h-2 bg-neutral-100 rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-[#006A4E] rounded-full"
+                    className="h-full bg-[#167A37] rounded-full"
                     style={{ width: `${pct}%` }}
                   />
                 </div>

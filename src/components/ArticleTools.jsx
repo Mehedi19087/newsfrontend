@@ -98,7 +98,7 @@ export default function ArticleTools({ id, title }) {
   );
 
   const btnClass =
-    "h-8 w-8 rounded-full border border-[#e2e0d8] dark:border-[#24303e] bg-white dark:bg-[#17212c] flex items-center justify-center text-[#374151] dark:text-gray-200 hover:border-[#006A4E] hover:text-[#006A4E] dark:hover:text-[#34D399] transition-colors";
+    "h-8 w-8 rounded-full border border-[#e2e0d8] dark:border-[#24303e] bg-white dark:bg-[#17212c] flex items-center justify-center text-[#374151] dark:text-gray-200 hover:border-[#167A37] hover:text-[#167A37] dark:hover:text-[#34D399] transition-colors";
 
   const shareTargets = [
     {
@@ -180,7 +180,7 @@ export default function ArticleTools({ id, title }) {
           aria-label="সংবাদ শেয়ার করুন"
           aria-expanded={shareMenuOpen}
           title="সংবাদ শেয়ার করুন"
-          className="h-8 w-8 rounded-full bg-[#FFE0E4] dark:bg-[#F42A41]/25 text-[#D60000] dark:text-[#FF5A6E] flex items-center justify-center hover:bg-[#D60000] hover:text-white transition-all shadow-2xs hover:scale-105"
+          className="h-8 w-8 rounded-full bg-[#FFE0E4] dark:bg-[#DC2626]/25 text-[#D60000] dark:text-[#FF5A6E] flex items-center justify-center hover:bg-[#D60000] hover:text-white transition-all shadow-2xs hover:scale-105"
         >
           <ShareArrowIcon size={16} />
         </button>
@@ -215,7 +215,7 @@ export default function ArticleTools({ id, title }) {
                 type="button"
                 role="menuitem"
                 onClick={copyCurrentLink}
-                className="w-full flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs font-bold text-[#006A4E] dark:text-[#34D399] hover:bg-[#ECFDF5] dark:hover:bg-[#006A4E]/20 transition-colors border-t border-[#f0eee6] dark:border-[#1e293b] mt-1 pt-2"
+                className="w-full flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs font-bold text-[#167A37] dark:text-[#34D399] hover:bg-[#ECFDF5] dark:hover:bg-[#167A37]/20 transition-colors border-t border-[#f0eee6] dark:border-[#1e293b] mt-1 pt-2"
               >
                 <Copy size={14} />
                 <span>লিংক কপি করুন</span>
@@ -246,7 +246,7 @@ export default function ArticleTools({ id, title }) {
         </button>
         <button
           type="button"
-          className={`${btnClass} ${saved ? "!bg-[#006A4E] !text-white !border-[#006A4E]" : ""}`}
+          className={`${btnClass} ${saved ? "!bg-[#167A37] !text-white !border-[#167A37]" : ""}`}
           aria-label={saved ? "সংরক্ষিত" : "সংরক্ষণ করুন"}
           aria-pressed={saved}
           onClick={save}
@@ -268,7 +268,7 @@ export default function ArticleTools({ id, title }) {
       {status && (
         <span
           role="status"
-          className="ml-2 rounded-full bg-[#006A4E] px-2.5 py-0.5 text-[11px] font-bold text-white"
+          className="ml-2 rounded-full bg-[#167A37] px-2.5 py-0.5 text-[11px] font-bold text-white"
         >
           {status}
         </span>

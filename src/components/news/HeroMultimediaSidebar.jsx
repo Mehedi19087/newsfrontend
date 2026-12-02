@@ -157,7 +157,7 @@ export default function HeroMultimediaSidebar({ articles = [] }) {
       </div>
 
       {/* 3. Classic 3-Tab Box (সর্বশেষ | সর্বাধিক পঠিত | নির্বাচিত) */}
-      <div className="border border-[#d8e0d8] dark:border-[#24303e] bg-[#F7F9F2] dark:bg-[#121a23]">
+      <div className="rounded-xs overflow-hidden shadow-2xs border border-[#d8e0d8] dark:border-[#24303e] bg-[#F7F9F2] dark:bg-[#121a23]">
         <div className="grid grid-cols-3 text-center text-xs font-extrabold text-white">
           <button
             type="button"

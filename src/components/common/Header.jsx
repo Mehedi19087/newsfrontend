@@ -246,7 +246,7 @@ export default function Header({ showTicker = false }) {
       </div>
 
       {/* Sticky Signature Dual-Row Navigation Bar */}
-      <div className="sticky top-0 z-40 shadow-xs bg-white dark:bg-[#121a23]">
+      <div className="sticky top-0 z-40 shadow-xs bg-white/95 dark:bg-[#121a23]/95 backdrop-blur-sm">
         {/* Primary Row */}
         <nav
           aria-label="মূল বিভাগসমূহ"
@@ -462,8 +462,9 @@ export default function Header({ showTicker = false }) {
       {/* শিরোনাম / Breaking News Ticker Strip */}
       {showTicker && currentTicker && (
         <div className="site-container pt-3">
-          <div className="flex items-center border border-[#d1dbd1] dark:border-[#24303e] bg-[#f8faf8] dark:bg-[#121a23]">
-            <span className="shrink-0 bg-[#167A37] px-3.5 py-2 text-xs font-extrabold text-white">
+          <div className="flex items-center rounded-xs overflow-hidden border border-[#d1dbd1] dark:border-[#24303e] bg-[#f8faf8] dark:bg-[#121a23]">
+            <span className="inline-flex items-center gap-1.5 shrink-0 bg-[#167A37] px-3.5 py-2 text-xs font-extrabold text-white">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#bbf7d0] animate-pulse" />
               শিরোনাম
             </span>
             <Link

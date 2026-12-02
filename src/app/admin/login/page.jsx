@@ -75,7 +75,7 @@ export default function AdminLoginPage() {
           </Button>
           <p className="text-sm text-center text-neutral-500 pt-2">
             New to the newsroom?{" "}
-            <Link href="/admin/signup" className="text-[#006A4E] font-semibold underline">
+            <Link href="/admin/signup" className="text-[#167A37] font-semibold underline">
               Register
             </Link>
           </p>

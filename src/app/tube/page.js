@@ -41,7 +41,7 @@ export default function TubePage() {
           <div className="flex flex-wrap items-center justify-between gap-4 pb-4 mb-6 border-b border-white/15">
             <div>
               <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase text-[#34D399]">
-                <Film className="h-4 w-4 text-[#F42A41]" />
+                <Film className="h-4 w-4 text-[#DC2626]" />
                 পদ্মা মাল্টিমিডিয়া
               </span>
               <h1 className="mt-1 font-display-bn text-3xl font-black text-white">
@@ -55,7 +55,7 @@ export default function TubePage() {
                   type="button"
                   onClick={() => setCatFilter("")}
                   className={`rounded-full px-3.5 py-1 text-xs font-bold ${
-                    !catFilter ? "bg-[#F42A41] text-white" : "bg-white/10 text-white/80 hover:bg-white/20"
+                    !catFilter ? "bg-[#DC2626] text-white" : "bg-white/10 text-white/80 hover:bg-white/20"
                   }`}
                 >
                   সব ভিডিও
@@ -66,7 +66,7 @@ export default function TubePage() {
                     type="button"
                     onClick={() => setCatFilter(slug)}
                     className={`rounded-full px-3.5 py-1 text-xs font-bold ${
-                      catFilter === slug ? "bg-[#006A4E] text-white" : "bg-white/10 text-white/80 hover:bg-white/20"
+                      catFilter === slug ? "bg-[#167A37] text-white" : "bg-white/10 text-white/80 hover:bg-white/20"
                     }`}
                   >
                     {label}
@@ -85,7 +85,7 @@ export default function TubePage() {
               </p>
               <Link
                 href="/"
-                className="mt-4 inline-block rounded-lg bg-[#006A4E] px-5 py-2 text-xs font-extrabold text-white hover:bg-[#004D38]"
+                className="mt-4 inline-block rounded-lg bg-[#167A37] px-5 py-2 text-xs font-extrabold text-white hover:bg-[#0F5C28]"
               >
                 প্রচ্ছদে ফিরে যান
               </Link>
@@ -105,7 +105,7 @@ export default function TubePage() {
                   </div>
                   <Link
                     href={`/news/${encodeURIComponent(active.id)}`}
-                    className="rounded-lg bg-[#006A4E] px-4 py-2 text-xs font-extrabold text-white hover:bg-[#004D38]"
+                    className="rounded-lg bg-[#167A37] px-4 py-2 text-xs font-extrabold text-white hover:bg-[#0F5C28]"
                   >
                     পূর্ণ প্রতিবেদন পড়ুন →
                   </Link>
@@ -120,7 +120,7 @@ export default function TubePage() {
                     onClick={() => setSelectedId(item.id)}
                     className={`w-full text-left flex items-start gap-3 rounded-xl p-2.5 border transition-colors ${
                       item.id === active.id
-                        ? "border-[#F42A41] bg-white/12"
+                        ? "border-[#DC2626] bg-white/12"
                         : "border-white/10 bg-white/5 hover:bg-white/10"
                     }`}
                   >
@@ -128,7 +128,7 @@ export default function TubePage() {
                       {item.image && (
                         <img src={item.image} alt={item.title} className="h-full w-full object-cover" />
                       )}
-                      <span className="absolute right-1 bottom-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#F42A41] text-white">
+                      <span className="absolute right-1 bottom-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#DC2626] text-white">
                         <Play className="h-2.5 w-2.5 fill-current" />
                       </span>
                     </div>

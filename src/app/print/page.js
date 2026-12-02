@@ -14,7 +14,7 @@ export default function PrintPage() {
     <>
       <Header />
       <main className="flex-1 site-container py-12 max-w-2xl text-center">
-        <div className="rounded-2xl border border-[#e2e0d8] dark:border-[#24303e] border-t-4 border-t-[#006A4E] bg-white dark:bg-[#121a23] p-8 shadow-xs">
+        <div className="rounded-2xl border border-[#e2e0d8] dark:border-[#24303e] border-t-4 border-t-[#167A37] bg-white dark:bg-[#121a23] p-8 shadow-xs">
           <h1 className="font-display-bn text-3xl font-black text-[#111827] dark:text-white">
             প্রিন্ট সংস্করণ
           </h1>
@@ -24,13 +24,13 @@ export default function PrintPage() {
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/newstoday"
-              className="rounded-lg bg-[#006A4E] px-5 py-2.5 text-xs font-extrabold text-white hover:bg-[#004D38]"
+              className="rounded-lg bg-[#167A37] px-5 py-2.5 text-xs font-extrabold text-white hover:bg-[#0F5C28]"
             >
               আজকের সংবাদ দেখুন
             </Link>
             <Link
               href="/archive-calendar"
-              className="rounded-lg border border-[#e2e0d8] dark:border-[#24303e] px-5 py-2.5 text-xs font-extrabold hover:border-[#006A4E]"
+              className="rounded-lg border border-[#e2e0d8] dark:border-[#24303e] px-5 py-2.5 text-xs font-extrabold hover:border-[#167A37]"
             >
               আর্কাইভ ক্যালেন্ডার
             </Link>

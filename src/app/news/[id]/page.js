@@ -192,7 +192,7 @@ export default async function NewsDetailPage({ params }) {
               aria-label="ব্রেডক্রাম্ব"
               className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-[#6b7280] dark:text-gray-400 mb-4"
             >
-              <Link href="/" className="hover:text-[#006A4E] dark:hover:text-[#34D399]">
+              <Link href="/" className="hover:text-[#167A37] dark:hover:text-[#34D399]">
                 প্রচ্ছদ
               </Link>
               {article.category && (
@@ -218,7 +218,7 @@ export default async function NewsDetailPage({ params }) {
                 {categoryDisplayName(article.category, article.categoryLabel)}
               </span>
               {article.isLive && (
-                <span className="rounded bg-[#F42A41] px-2.5 py-1 text-xs font-extrabold text-white">
+                <span className="rounded bg-[#DC2626] px-2.5 py-1 text-xs font-extrabold text-white">
                   ব্রেকিং নিউজ
                 </span>
               )}
@@ -232,11 +232,11 @@ export default async function NewsDetailPage({ params }) {
             <div className="mt-5 py-3.5 border-y border-[#e2e0d8] dark:border-[#24303e] flex flex-wrap items-center justify-between gap-4">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs sm:text-sm text-[#4b5563] dark:text-gray-300">
                 <span className="inline-flex items-center gap-1.5 font-bold text-[#111827] dark:text-white">
-                  <User className="h-4 w-4 text-[#006A4E] dark:text-[#34D399]" />
+                  <User className="h-4 w-4 text-[#167A37] dark:text-[#34D399]" />
                   {article.author}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <Clock className="h-4 w-4 text-[#F42A41]" />
+                  <Clock className="h-4 w-4 text-[#DC2626]" />
                   প্রকাশ: {formatBanglaDateTime(article.publishedISO) || article.publishedAt}
                 </span>
               </div>
@@ -246,12 +246,12 @@ export default async function NewsDetailPage({ params }) {
             {/* District Tags (if tagged) */}
             {article.districts && article.districts.length > 0 && (
               <div className="mt-4 flex flex-wrap items-center gap-2">
-                <MapPin className="h-4 w-4 text-[#006A4E] dark:text-[#34D399]" />
+                <MapPin className="h-4 w-4 text-[#167A37] dark:text-[#34D399]" />
                 {article.districts.map((d) => (
                   <Link
                     key={d.slug || d.name}
                     href={`/category/jela-songbad?district=${encodeURIComponent(d.slug || d.name)}`}
-                    className="rounded-full bg-[#ECFDF5] dark:bg-[#006A4E]/25 px-3 py-0.5 text-xs font-bold text-[#006A4E] dark:text-[#34D399] hover:bg-[#006A4E] hover:text-white transition-colors"
+                    className="rounded-full bg-[#ECFDF5] dark:bg-[#167A37]/25 px-3 py-0.5 text-xs font-bold text-[#167A37] dark:text-[#34D399] hover:bg-[#167A37] hover:text-white transition-colors"
                   >
                     {d.name}
                   </Link>
@@ -321,17 +321,17 @@ export default async function NewsDetailPage({ params }) {
             {fallbackRelated.length > 0 && (
               <section
                 aria-label="আরও পড়ুন"
-                className="mt-12 pt-8 border-t-2 border-t-[#006A4E]"
+                className="mt-12 pt-8 border-t-2 border-t-[#167A37]"
               >
                 <div className="flex items-center justify-between mb-5">
                   <h2 className="font-display-bn text-2xl font-black text-[#111827] dark:text-white flex items-center gap-2">
-                    <span className="h-6 w-1.5 rounded-full bg-[#F42A41]" />
+                    <span className="h-6 w-1.5 rounded-full bg-[#DC2626]" />
                     এই বিভাগের আরও সংবাদ
                   </h2>
                   {article.category && (
                     <Link
                       href={`/category/${encodeURIComponent(article.category)}`}
-                      className="text-xs font-extrabold text-[#006A4E] dark:text-[#34D399] hover:underline"
+                      className="text-xs font-extrabold text-[#167A37] dark:text-[#34D399] hover:underline"
                     >
                       সব দেখুন →
                     </Link>

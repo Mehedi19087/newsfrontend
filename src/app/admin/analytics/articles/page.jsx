@@ -60,7 +60,7 @@ export default function TopArticlesAnalyticsPage() {
                       <Link
                         href={`/news/${encodeURIComponent(it.article__slug)}`}
                         target="_blank"
-                        className="hover:underline hover:text-[#006A4E] transition-colors"
+                        className="hover:underline hover:text-[#167A37] transition-colors"
                       >
                         {it.article__title}
                       </Link>
@@ -69,7 +69,7 @@ export default function TopArticlesAnalyticsPage() {
                       <div className="flex items-center justify-end gap-3">
                         <div className="flex-1 max-w-[140px] h-2 bg-neutral-100 rounded-full overflow-hidden">
                           <div
-                            className="h-full bg-[#006A4E] rounded-full"
+                            className="h-full bg-[#167A37] rounded-full"
                             style={{
                               width: `${Math.min(100, ((it.views || 0) / max) * 100)}%`,
                             }}

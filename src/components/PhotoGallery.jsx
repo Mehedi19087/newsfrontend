@@ -40,7 +40,7 @@ export default function PhotoGallery({ photos = [], title }) {
                 type="button"
                 aria-label="পূর্ববর্তী ছবি"
                 onClick={() => setIndex((index - 1 + total) % total)}
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 hover:bg-[#006A4E] transition-colors"
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 hover:bg-[#167A37] transition-colors"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -48,7 +48,7 @@ export default function PhotoGallery({ photos = [], title }) {
                 type="button"
                 aria-label={playing ? "স্লাইডশো থামান" : "স্লাইডশো চালান"}
                 onClick={() => setPlaying(!playing)}
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F42A41] text-white"
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-[#DC2626] text-white"
               >
                 {playing ? (
                   <Pause className="h-4 w-4" />
@@ -60,7 +60,7 @@ export default function PhotoGallery({ photos = [], title }) {
                 type="button"
                 aria-label="পরবর্তী ছবি"
                 onClick={() => setIndex((index + 1) % total)}
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 hover:bg-[#006A4E] transition-colors"
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 hover:bg-[#167A37] transition-colors"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -84,7 +84,7 @@ export default function PhotoGallery({ photos = [], title }) {
               onClick={() => setIndex(i)}
               className={`h-14 w-24 shrink-0 overflow-hidden rounded border-2 transition ${
                 index === i
-                  ? "border-[#F42A41] opacity-100"
+                  ? "border-[#DC2626] opacity-100"
                   : "border-transparent opacity-60 hover:opacity-100"
               }`}
             >

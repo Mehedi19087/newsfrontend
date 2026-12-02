@@ -24,7 +24,7 @@ export function AnalyticsTabs() {
             href={t.href}
             className={`px-4 py-2 border-b-2 -mb-px whitespace-nowrap transition-colors ${
               active
-                ? "border-[#006A4E] text-[#006A4E] font-bold"
+                ? "border-[#167A37] text-[#167A37] font-bold"
                 : "border-transparent text-neutral-600 hover:text-neutral-900"
             }`}
           >

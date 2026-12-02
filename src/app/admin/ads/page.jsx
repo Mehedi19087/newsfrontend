@@ -164,7 +164,7 @@ export default function AdsPage() {
           <Button
             variant="default"
             size="sm"
-            className="bg-[#006A4E] hover:bg-[#004D38]"
+            className="bg-[#167A37] hover:bg-[#0F5C28]"
             onClick={() => setShowForm(true)}
           >
             <Plus className="w-4 h-4" />
@@ -269,7 +269,7 @@ export default function AdsPage() {
             <Button type="button" variant="outline" onClick={resetForm}>
               Cancel
             </Button>
-            <Button type="submit" disabled={saving} className="bg-[#006A4E] hover:bg-[#004D38]">
+            <Button type="submit" disabled={saving} className="bg-[#167A37] hover:bg-[#0F5C28]">
               {saving ? "Saving…" : editingId ? "Update Campaign" : "Publish Campaign"}
             </Button>
           </div>
@@ -284,7 +284,7 @@ export default function AdsPage() {
             onClick={() => setFilter(s.value)}
             className={`px-3 py-1.5 text-xs font-semibold rounded-md border transition-colors cursor-pointer ${
               filter === s.value
-                ? "bg-[#006A4E] text-white border-[#006A4E]"
+                ? "bg-[#167A37] text-white border-[#167A37]"
                 : "bg-white text-neutral-600 hover:bg-neutral-100"
             }`}
           >

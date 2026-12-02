@@ -64,16 +64,16 @@ export default function RegionFilterBar({
 
   if (compact) {
     return (
-      <div className="rounded-lg border border-[#006A4E]/30 bg-[#ECFDF5]/70 dark:bg-[#0f241e] p-3 space-y-2.5">
+      <div className="rounded-lg border border-[#167A37]/30 bg-[#ECFDF5]/70 dark:bg-[#0f241e] p-3 space-y-2.5">
         <div className="flex items-center justify-between">
-          <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#006A4E] dark:text-[#34D399]">
-            <MapPin className="h-3.5 w-3.5 text-[#F42A41]" />
+          <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#167A37] dark:text-[#34D399]">
+            <MapPin className="h-3.5 w-3.5 text-[#DC2626]" />
             বিভাগ · জেলা · উপজেলা নির্বাচন করুন
           </span>
           <Link
             href="/category/jela-songbad"
             onClick={() => onNavigate?.()}
-            className="text-[11px] font-bold text-[#F42A41] hover:underline"
+            className="text-[11px] font-bold text-[#DC2626] hover:underline"
           >
             সকল জেলা →
           </Link>
@@ -141,7 +141,7 @@ export default function RegionFilterBar({
 
           <button
             type="submit"
-            className="w-full inline-flex items-center justify-center gap-1.5 rounded-md bg-[#006A4E] hover:bg-[#004D38] py-2 text-xs font-extrabold text-white transition-colors"
+            className="w-full inline-flex items-center justify-center gap-1.5 rounded-md bg-[#167A37] hover:bg-[#0F5C28] py-2 text-xs font-extrabold text-white transition-colors"
           >
             <Search className="h-3.5 w-3.5" />
             এলাকার সংবাদ দেখুন
@@ -152,17 +152,17 @@ export default function RegionFilterBar({
   }
 
   return (
-    <div className="mb-7 rounded-xl border border-[#006A4E]/30 bg-white dark:bg-[#121a23] p-4 sm:p-5 shadow-xs space-y-4">
+    <div className="mb-7 rounded-xl border border-[#167A37]/30 bg-white dark:bg-[#121a23] p-4 sm:p-5 shadow-xs space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-sm font-extrabold text-[#006A4E] dark:text-[#34D399]">
-          <MapPin className="h-4 w-4 text-[#F42A41]" />
+        <div className="flex items-center gap-2 text-sm font-extrabold text-[#167A37] dark:text-[#34D399]">
+          <MapPin className="h-4 w-4 text-[#DC2626]" />
           <span>বিভাগ, জেলা ও উপজেলা অনুযায়ী সংবাদ খুঁজুন</span>
         </div>
         {(division || district || upazila) && (
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-1 text-xs font-bold text-[#F42A41] hover:underline"
+            className="inline-flex items-center gap-1 text-xs font-bold text-[#DC2626] hover:underline"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             ফিল্টার রিসেট
@@ -184,7 +184,7 @@ export default function RegionFilterBar({
               setUpazila("");
             }}
             aria-label="বিভাগ"
-            className="w-full rounded-lg border border-[#e2e0d8] dark:border-[#24303e] bg-[#faf9f5] dark:bg-[#17212c] px-3 py-2 text-sm font-semibold focus:outline-none focus:border-[#006A4E]"
+            className="w-full rounded-lg border border-[#e2e0d8] dark:border-[#24303e] bg-[#faf9f5] dark:bg-[#17212c] px-3 py-2 text-sm font-semibold focus:outline-none focus:border-[#167A37]"
           >
             <option value="">সকল বিভাগ</option>
             {DIVISIONS.map((d) => (
@@ -211,7 +211,7 @@ export default function RegionFilterBar({
               }
             }}
             aria-label="জেলা"
-            className="w-full rounded-lg border border-[#e2e0d8] dark:border-[#24303e] bg-[#faf9f5] dark:bg-[#17212c] px-3 py-2 text-sm font-semibold focus:outline-none focus:border-[#006A4E]"
+            className="w-full rounded-lg border border-[#e2e0d8] dark:border-[#24303e] bg-[#faf9f5] dark:bg-[#17212c] px-3 py-2 text-sm font-semibold focus:outline-none focus:border-[#167A37]"
           >
             <option value="">সকল জেলা</option>
             {availableDistricts.map((d) => (
@@ -231,7 +231,7 @@ export default function RegionFilterBar({
             onChange={(e) => setUpazila(e.target.value)}
             disabled={!district}
             aria-label="উপজেলা"
-            className="w-full rounded-lg border border-[#e2e0d8] dark:border-[#24303e] bg-[#faf9f5] dark:bg-[#17212c] px-3 py-2 text-sm font-semibold focus:outline-none focus:border-[#006A4E] disabled:opacity-55"
+            className="w-full rounded-lg border border-[#e2e0d8] dark:border-[#24303e] bg-[#faf9f5] dark:bg-[#17212c] px-3 py-2 text-sm font-semibold focus:outline-none focus:border-[#167A37] disabled:opacity-55"
           >
             <option value="">
               {district ? "সকল উপজেলা" : "প্রথমে জেলা নির্বাচন করুন"}
@@ -247,7 +247,7 @@ export default function RegionFilterBar({
         <div className="lg:col-span-2 flex items-end">
           <button
             type="submit"
-            className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#006A4E] hover:bg-[#004D38] px-4 py-2 text-sm font-extrabold text-white transition-colors"
+            className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#167A37] hover:bg-[#0F5C28] px-4 py-2 text-sm font-extrabold text-white transition-colors"
           >
             <Search className="h-4 w-4" />
             খুঁজুন
@@ -261,8 +261,8 @@ export default function RegionFilterBar({
           href="/category/jela-songbad"
           className={`rounded-full px-3 py-1 text-xs font-bold transition-colors ${
             !division && !district
-              ? "bg-[#006A4E] text-white"
-              : "bg-[#faf9f5] dark:bg-[#17212c] text-[#374151] dark:text-gray-300 hover:bg-[#006A4E] hover:text-white"
+              ? "bg-[#167A37] text-white"
+              : "bg-[#faf9f5] dark:bg-[#17212c] text-[#374151] dark:text-gray-300 hover:bg-[#167A37] hover:text-white"
           }`}
         >
           সারা দেশ
@@ -278,8 +278,8 @@ export default function RegionFilterBar({
             }}
             className={`rounded-full px-3 py-1 text-xs font-bold transition-colors ${
               division === div.id && !district
-                ? "bg-[#F42A41] text-white"
-                : "bg-[#faf9f5] dark:bg-[#17212c] text-[#374151] dark:text-gray-300 hover:bg-[#006A4E] hover:text-white"
+                ? "bg-[#DC2626] text-white"
+                : "bg-[#faf9f5] dark:bg-[#17212c] text-[#374151] dark:text-gray-300 hover:bg-[#167A37] hover:text-white"
             }`}
           >
             {div.name}
@@ -290,7 +290,7 @@ export default function RegionFilterBar({
       {/* Quick Upazila Pills when a District is selected */}
       {district && availableUpazilas.length > 0 && (
         <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[#f0eee6] dark:border-[#1e293b]">
-          <span className="text-[11px] font-extrabold text-[#006A4E] dark:text-[#34D399] mr-1">
+          <span className="text-[11px] font-extrabold text-[#167A37] dark:text-[#34D399] mr-1">
             উপজেলাসমূহ:
           </span>
           {availableUpazilas.map((u) => (
@@ -300,8 +300,8 @@ export default function RegionFilterBar({
               onClick={() => setUpazila(u)}
               className={`rounded-full px-2.5 py-0.5 text-xs font-semibold transition-colors ${
                 upazila === u
-                  ? "bg-[#F42A41] text-white font-bold"
-                  : "bg-[#ECFDF5] dark:bg-[#006A4E]/20 text-[#006A4E] dark:text-[#34D399] hover:bg-[#006A4E] hover:text-white"
+                  ? "bg-[#DC2626] text-white font-bold"
+                  : "bg-[#ECFDF5] dark:bg-[#167A37]/20 text-[#167A37] dark:text-[#34D399] hover:bg-[#167A37] hover:text-white"
               }`}
             >
               {u}

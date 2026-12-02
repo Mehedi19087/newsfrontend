@@ -285,7 +285,7 @@ export default function NewArticlePage() {
             <Button
               type="button"
               variant="default"
-              className="bg-[#006A4E] hover:bg-[#004D38]"
+              className="bg-[#167A37] hover:bg-[#0F5C28]"
               disabled={submitting}
               onClick={(e) => handleCreate(e, "PUBLISH")}
             >

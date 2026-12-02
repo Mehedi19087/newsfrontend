@@ -307,7 +307,7 @@ export default function EditArticlePage() {
             <Button
               type="button"
               variant="default"
-              className="bg-[#006A4E] hover:bg-[#004D38]"
+              className="bg-[#167A37] hover:bg-[#0F5C28]"
               disabled={submitting}
               onClick={(e) => handleUpdate(e, "PUBLISH")}
             >

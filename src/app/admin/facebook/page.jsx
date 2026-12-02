@@ -399,7 +399,7 @@ export default function FacebookIntegrationPage() {
                             variant="default"
                             onClick={() => handlePublish(art.slug)}
                             disabled={publishingSlug === art.slug || pages.length === 0}
-                            className="text-xs h-7 px-2.5 bg-[#006A4E] hover:bg-[#004D38]"
+                            className="text-xs h-7 px-2.5 bg-[#167A37] hover:bg-[#0F5C28]"
                           >
                             <Send className="w-3 h-3" />
                             {publishingSlug === art.slug ? "Posting…" : "Post Now"}
@@ -474,7 +474,7 @@ export default function FacebookIntegrationPage() {
             <Button
               type="submit"
               disabled={submittingToken}
-              className="bg-[#006A4E] hover:bg-[#004D38]"
+              className="bg-[#167A37] hover:bg-[#0F5C28]"
             >
               {submittingToken ? "Connecting…" : "Connect Page"}
             </Button>

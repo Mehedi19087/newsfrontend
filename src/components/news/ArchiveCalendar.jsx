@@ -21,17 +21,17 @@ export default function ArchiveCalendar({ today }) {
   const nextMonth = `${year}-${String(month + 1).padStart(2, "0")}` >= today.slice(0, 7);
 
   return (
-    <div className="mx-auto max-w-xl rounded-xl border border-[#e2e0d8] dark:border-[#24303e] border-t-4 border-t-[#006A4E] bg-white dark:bg-[#121a23] p-6 shadow-xs">
+    <div className="mx-auto max-w-xl rounded-xl border border-[#e2e0d8] dark:border-[#24303e] border-t-4 border-t-[#167A37] bg-white dark:bg-[#121a23] p-6 shadow-xs">
       <div className="flex items-center justify-between pb-4 mb-4 border-b border-[#e2e0d8] dark:border-[#24303e]">
         <button
           type="button"
           onClick={() => move(-1)}
           aria-label="পূর্ববর্তী মাস"
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-[#e2e0d8] dark:border-[#24303e] text-[#006A4E] dark:text-[#34D399] hover:bg-[#006A4E] hover:text-white transition-colors"
+          className="flex h-9 w-9 items-center justify-center rounded-full border border-[#e2e0d8] dark:border-[#24303e] text-[#167A37] dark:text-[#34D399] hover:bg-[#167A37] hover:text-white transition-colors"
         >
           <ChevronLeft className="h-5 w-5" />
         </button>
-        <h2 className="font-display-bn text-xl font-extrabold text-[#006A4E] dark:text-white">
+        <h2 className="font-display-bn text-xl font-extrabold text-[#167A37] dark:text-white">
           {new Date(year, month, 1).toLocaleDateString("bn-BD", {
             month: "long",
             year: "numeric",
@@ -42,7 +42,7 @@ export default function ArchiveCalendar({ today }) {
           onClick={() => move(1)}
           disabled={nextMonth}
           aria-label="পরবর্তী মাস"
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-[#e2e0d8] dark:border-[#24303e] text-[#006A4E] dark:text-[#34D399] hover:bg-[#006A4E] hover:text-white transition-colors disabled:opacity-35"
+          className="flex h-9 w-9 items-center justify-center rounded-full border border-[#e2e0d8] dark:border-[#24303e] text-[#167A37] dark:text-[#34D399] hover:bg-[#167A37] hover:text-white transition-colors disabled:opacity-35"
         >
           <ChevronRight className="h-5 w-5" />
         </button>
@@ -91,8 +91,8 @@ export default function ArchiveCalendar({ today }) {
               aria-label={`${date} তারিখের সংবাদ`}
               className={`rounded-lg py-2.5 text-sm font-semibold transition-colors border ${
                 isToday
-                  ? "bg-[#006A4E] text-white border-[#006A4E] font-extrabold shadow-xs"
-                  : "border-[#e2e0d8] dark:border-[#24303e] bg-[#faf9f5] dark:bg-[#17212c] text-[#111827] dark:text-gray-200 hover:bg-[#006A4E] hover:text-white hover:border-[#006A4E]"
+                  ? "bg-[#167A37] text-white border-[#167A37] font-extrabold shadow-xs"
+                  : "border-[#e2e0d8] dark:border-[#24303e] bg-[#faf9f5] dark:bg-[#17212c] text-[#111827] dark:text-gray-200 hover:bg-[#167A37] hover:text-white hover:border-[#167A37]"
               }`}
             >
               {toBanglaDigits(i + 1)}

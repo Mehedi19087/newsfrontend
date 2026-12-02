@@ -51,7 +51,7 @@ export default function AdminDashboardPage() {
         description={`Welcome back, ${user?.email || "Editor"}. Live status of your international newsroom.`}
       >
         <Link href="/admin/articles/new">
-          <Button variant="default" className="bg-[#006A4E] hover:bg-[#004D38]">
+          <Button variant="default" className="bg-[#167A37] hover:bg-[#0F5C28]">
             <FilePlus2 className="w-4 h-4" />
             New Article
           </Button>

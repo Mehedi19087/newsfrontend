@@ -166,7 +166,7 @@ function ArticlesContent() {
           Refresh
         </Button>
         <Link href="/admin/articles/new">
-          <Button variant="default" size="sm" className="bg-[#006A4E] hover:bg-[#004D38]">
+          <Button variant="default" size="sm" className="bg-[#167A37] hover:bg-[#0F5C28]">
             <FilePlus2 className="w-4 h-4" />
             New Article
           </Button>
@@ -196,7 +196,7 @@ function ArticlesContent() {
               onClick={() => setStatus(tab.value)}
               className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
                 currentStatus === tab.value
-                  ? "bg-[#006A4E] text-white"
+                  ? "bg-[#167A37] text-white"
                   : "bg-white border text-neutral-600 hover:bg-neutral-100"
               }`}
             >

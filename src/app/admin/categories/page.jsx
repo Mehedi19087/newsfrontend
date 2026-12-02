@@ -145,7 +145,7 @@ export default function CategoriesPage() {
             />
           </div>
           <div className="flex items-center gap-2 pt-2">
-            <Button type="submit" className="w-full bg-[#006A4E] hover:bg-[#004D38]">
+            <Button type="submit" className="w-full bg-[#167A37] hover:bg-[#0F5C28]">
               {editing ? (
                 <>
                   <Pencil className="w-4 h-4" />

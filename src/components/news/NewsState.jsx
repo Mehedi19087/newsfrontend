@@ -6,7 +6,7 @@ import { RefreshCw, Newspaper } from "lucide-react";
 export default function NewsState({ error = false, emptyText = "এই মুহূর্তে কোনো প্রকাশিত সংবাদ পাওয়া যায়নি।" }) {
   return (
     <div className="my-10 rounded-xl border border-[#e2e0d8] dark:border-[#24303e] bg-white dark:bg-[#121a23] p-8 sm:p-10 text-center max-w-xl mx-auto shadow-xs">
-      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#ECFDF5] dark:bg-[#006A4E]/25 text-[#006A4E] dark:text-[#34D399]">
+      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#ECFDF5] dark:bg-[#167A37]/25 text-[#167A37] dark:text-[#34D399]">
         <Newspaper className="h-6 w-6" />
       </div>
       <h2 className="mt-4 font-display-bn text-xl font-extrabold text-[#111827] dark:text-white">
@@ -22,7 +22,7 @@ export default function NewsState({ error = false, emptyText = "এই মুহ
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#006A4E] px-4 py-2 text-xs font-bold text-white hover:bg-[#004D38] transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#167A37] px-4 py-2 text-xs font-bold text-white hover:bg-[#0F5C28] transition-colors"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             আবার চেষ্টা করুন
@@ -30,7 +30,7 @@ export default function NewsState({ error = false, emptyText = "এই মুহ
         ) : (
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#006A4E] px-4 py-2 text-xs font-bold text-white hover:bg-[#004D38] transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#167A37] px-4 py-2 text-xs font-bold text-white hover:bg-[#0F5C28] transition-colors"
           >
             প্রচ্ছদে ফিরে যান
           </Link>

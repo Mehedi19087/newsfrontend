@@ -126,7 +126,7 @@ export default function PendingArticlesPage() {
                 <div className="flex flex-col sm:flex-row items-start justify-between gap-4">
                   <div className="min-w-0 flex-1">
                     <h3
-                      className="font-bold text-lg text-neutral-900 hover:text-[#006A4E] cursor-pointer transition-colors"
+                      className="font-bold text-lg text-neutral-900 hover:text-[#167A37] cursor-pointer transition-colors"
                       onClick={() => setExpandedSlug(isExpanded ? null : a.slug)}
                     >
                       {a.title}
@@ -160,7 +160,7 @@ export default function PendingArticlesPage() {
                     <button
                       type="button"
                       onClick={() => setExpandedSlug(isExpanded ? null : a.slug)}
-                      className="text-xs text-[#006A4E] hover:underline mt-2 font-medium cursor-pointer"
+                      className="text-xs text-[#167A37] hover:underline mt-2 font-medium cursor-pointer"
                     >
                       {isExpanded ? "Show less ▲" : "Read full draft ▼"}
                     </button>
