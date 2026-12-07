@@ -13,7 +13,7 @@ export default function CategoriesAnalyticsPage() {
 
   useEffect(() => {
     analyticsApi
-      .categories()
+      .categories({ days: 30 })
       .then((data) => setItems(Array.isArray(data) ? data : []))
       .catch((e) => setError(e.message || "Failed to load section analytics."))
       .finally(() => setLoading(false));
@@ -46,33 +46,34 @@ export default function CategoriesAnalyticsPage() {
               <thead>
                 <tr className="bg-neutral-50/80 border-b text-neutral-600 uppercase font-semibold">
                   <th className="px-4 py-3">Section</th>
-                  <th className="px-4 py-3 text-right">Articles</th>
+                  <th className="px-4 py-3 text-right">Published Articles</th>
                   <th className="px-4 py-3 text-right">Total Views</th>
                   <th className="px-4 py-3 text-right">Avg Views / Article</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-neutral-200">
-                {items.map((it, idx) => (
-                  <tr key={it.article__category_id || idx} className="hover:bg-neutral-50">
-                    <td className="px-4 py-3 font-semibold text-neutral-900">
-                      {categoryDisplayName(
-                        it.article__category__slug || "",
-                        it.article__category__name
-                      )}
-                    </td>
-                    <td className="px-4 py-3 text-right font-mono">
-                      {it.articles?.toLocaleString("en-GB")}
-                    </td>
-                    <td className="px-4 py-3 text-right font-bold text-neutral-900 font-mono">
-                      {it.views?.toLocaleString("en-GB")}
-                    </td>
-                    <td className="px-4 py-3 text-right text-neutral-600 font-mono">
-                      {it.articles
-                        ? Math.round(it.views / it.articles).toLocaleString("en-GB")
-                        : "—"}
-                    </td>
-                  </tr>
-                ))}
+                {items.map((it, idx) => {
+                  const slug = it.slug || it.article__category__slug || "";
+                  const name = it.name || it.article__category__name || "";
+                  const count = it.published_articles ?? it.articles ?? 0;
+                  const views = it.views ?? 0;
+                  return (
+                    <tr key={it.id || it.article__category_id || idx} className="hover:bg-neutral-50">
+                      <td className="px-4 py-3 font-semibold text-neutral-900">
+                        {categoryDisplayName(slug, name)}
+                      </td>
+                      <td className="px-4 py-3 text-right font-mono">
+                        {count.toLocaleString("en-GB")}
+                      </td>
+                      <td className="px-4 py-3 text-right font-bold text-neutral-900 font-mono">
+                        {views.toLocaleString("en-GB")}
+                      </td>
+                      <td className="px-4 py-3 text-right text-neutral-600 font-mono">
+                        {count ? Math.round(views / count).toLocaleString("en-GB") : "—"}
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>

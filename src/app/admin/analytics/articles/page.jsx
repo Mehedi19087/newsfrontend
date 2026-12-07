@@ -13,7 +13,7 @@ export default function TopArticlesAnalyticsPage() {
 
   useEffect(() => {
     analyticsApi
-      .articles()
+      .articles({ days: 30 })
       .then((data) => setItems(Array.isArray(data) ? data : []))
       .catch((e) => setError(e.message || "Failed to load article analytics."))
       .finally(() => setLoading(false));
@@ -25,7 +25,7 @@ export default function TopArticlesAnalyticsPage() {
     <AdminLayout>
       <PageHeader
         title="Top Articles"
-        description="Most-read dispatches ranked by readership"
+        description="Most-read dispatches ranked by readership (top 20)"
       />
       <AnalyticsTabs />
 
@@ -49,39 +49,47 @@ export default function TopArticlesAnalyticsPage() {
                 <tr className="bg-neutral-50/80 border-b text-neutral-600 uppercase font-semibold">
                   <th className="px-4 py-3 w-12">#</th>
                   <th className="px-4 py-3">Headline</th>
+                  <th className="px-4 py-3">Section</th>
                   <th className="px-4 py-3 w-64 text-right">Views</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-neutral-200">
-                {items.map((it, idx) => (
-                  <tr key={it.article_id || idx} className="hover:bg-neutral-50">
-                    <td className="px-4 py-3 text-neutral-400 font-mono">{idx + 1}</td>
-                    <td className="px-4 py-3 font-medium text-neutral-900">
-                      <Link
-                        href={`/news/${encodeURIComponent(it.article__slug)}`}
-                        target="_blank"
-                        className="hover:underline hover:text-[#167A37] transition-colors"
-                      >
-                        {it.article__title}
-                      </Link>
-                    </td>
-                    <td className="px-4 py-3 text-right">
-                      <div className="flex items-center justify-end gap-3">
-                        <div className="flex-1 max-w-[140px] h-2 bg-neutral-100 rounded-full overflow-hidden">
-                          <div
-                            className="h-full bg-[#167A37] rounded-full"
-                            style={{
-                              width: `${Math.min(100, ((it.views || 0) / max) * 100)}%`,
-                            }}
-                          />
+                {items.map((it, idx) => {
+                  const slug = it.slug || it.article__slug || "";
+                  const title = it.title || it.article__title || "Untitled";
+                  return (
+                    <tr key={it.id || it.article_id || idx} className="hover:bg-neutral-50">
+                      <td className="px-4 py-3 text-neutral-400 font-mono">{idx + 1}</td>
+                      <td className="px-4 py-3 font-medium text-neutral-900">
+                        <Link
+                          href={`/news/${encodeURIComponent(slug)}`}
+                          target="_blank"
+                          className="hover:underline hover:text-[#167A37] transition-colors"
+                        >
+                          {title}
+                        </Link>
+                      </td>
+                      <td className="px-4 py-3 text-neutral-500 whitespace-nowrap">
+                        {it.category || "—"}
+                      </td>
+                      <td className="px-4 py-3 text-right">
+                        <div className="flex items-center justify-end gap-3">
+                          <div className="flex-1 max-w-[140px] h-2 bg-neutral-100 rounded-full overflow-hidden">
+                            <div
+                              className="h-full bg-[#167A37] rounded-full"
+                              style={{
+                                width: `${Math.min(100, ((it.views || 0) / max) * 100)}%`,
+                              }}
+                            />
+                          </div>
+                          <span className="font-bold text-neutral-900 tabular-nums">
+                            {(it.views || 0).toLocaleString("en-GB")}
+                          </span>
                         </div>
-                        <span className="font-bold text-neutral-900 tabular-nums">
-                          {(it.views || 0).toLocaleString("en-GB")}
-                        </span>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>

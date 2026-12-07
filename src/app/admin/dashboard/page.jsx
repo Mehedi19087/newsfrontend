@@ -64,10 +64,12 @@ export default function AdminDashboardPage() {
           <CardContent className="p-5 flex items-center justify-between">
             <div>
               <p className="text-xs font-semibold text-neutral-500 uppercase tracking-wider">
-                Total Article Views
+                Views (30 Days)
               </p>
               <h3 className="text-2xl font-bold mt-1 text-neutral-900">
-                {loading ? "…" : stats?.total_views?.toLocaleString("en-GB") ?? 0}
+                {loading
+                  ? "…"
+                  : (stats?.views_in_period ?? stats?.total_views ?? 0).toLocaleString("en-GB")}
               </h3>
             </div>
             <div className="w-10 h-10 rounded-full bg-blue-50 text-blue-600 grid place-items-center">
@@ -83,7 +85,9 @@ export default function AdminDashboardPage() {
                 Published Dispatches
               </p>
               <h3 className="text-2xl font-bold mt-1 text-neutral-900">
-                {loading ? "…" : stats?.published_articles?.toLocaleString("en-GB") ?? 0}
+                {loading
+                  ? "…"
+                  : (stats?.articles?.published ?? stats?.published_articles ?? 0).toLocaleString("en-GB")}
               </h3>
             </div>
             <div className="w-10 h-10 rounded-full bg-emerald-50 text-emerald-600 grid place-items-center">
@@ -99,7 +103,9 @@ export default function AdminDashboardPage() {
                 Pending Approval
               </p>
               <h3 className="text-2xl font-bold mt-1 text-neutral-900">
-                {loading ? "…" : stats?.pending_articles?.toLocaleString("en-GB") ?? 0}
+                {loading
+                  ? "…"
+                  : (stats?.articles?.pending ?? stats?.pending_articles ?? 0).toLocaleString("en-GB")}
               </h3>
             </div>
             <div className="w-10 h-10 rounded-full bg-amber-50 text-amber-600 grid place-items-center">
@@ -115,7 +121,9 @@ export default function AdminDashboardPage() {
                 Active Adverts
               </p>
               <h3 className="text-2xl font-bold mt-1 text-neutral-900">
-                {loading ? "…" : stats?.active_ads?.toLocaleString("en-GB") ?? 0}
+                {loading
+                  ? "…"
+                  : (stats?.active_ads_count ?? stats?.active_ads ?? 0).toLocaleString("en-GB")}
               </h3>
             </div>
             <div className="w-10 h-10 rounded-full bg-purple-50 text-purple-600 grid place-items-center">

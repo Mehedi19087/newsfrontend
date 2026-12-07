@@ -17,6 +17,20 @@ export function unwrapList(payload) {
   return [];
 }
 
+export function unwrapEntity(payload) {
+  if (
+    payload &&
+    typeof payload === "object" &&
+    !Array.isArray(payload) &&
+    payload.data &&
+    typeof payload.data === "object" &&
+    !Array.isArray(payload.data)
+  ) {
+    return payload.data;
+  }
+  return payload;
+}
+
 export function getAccessToken() {
   try {
     return typeof window !== "undefined" ? localStorage.getItem(TOKEN_KEY) : null;
@@ -208,7 +222,7 @@ export const authApi = {
       body: JSON.stringify(payload),
       signal,
     }),
-  me: () => apiFetch("/api/accounts/me/", { auth: true }),
+  me: async () => unwrapEntity(await apiFetch("/api/accounts/me/", { auth: true })),
 };
 
 // ---------- Users APIs (/api/accounts/users/) ----------
@@ -221,35 +235,44 @@ export const usersApi = {
     const res = await apiFetch("/api/accounts/users/pending/", { auth: true });
     return unwrapList(res);
   },
-  approve: (id) =>
-    apiFetch(`/api/accounts/users/${id}/approve/`, {
-      method: "POST",
-      auth: true,
-    }),
-  updateRole: (id, role, area) =>
-    apiFetch(`/api/accounts/users/${id}/role/`, {
-      method: "PATCH",
-      body: JSON.stringify(area !== undefined ? { role, area } : { role }),
-      auth: true,
-    }),
+  approve: async (id) =>
+    unwrapEntity(
+      await apiFetch(`/api/accounts/users/${id}/approve/`, {
+        method: "POST",
+        auth: true,
+      })
+    ),
+  updateRole: async (id, role, area) =>
+    unwrapEntity(
+      await apiFetch(`/api/accounts/users/${id}/role/`, {
+        method: "PATCH",
+        body: JSON.stringify(area !== undefined ? { role, area } : { role }),
+        auth: true,
+      })
+    ),
 };
 
 // ---------- Categories APIs (/api/news/categories/) ----------
 export const categoriesApi = {
   list: async () => unwrapList(await apiFetch("/api/news/categories/")),
-  create: (data) =>
-    apiFetch("/api/news/categories/", {
-      method: "POST",
-      body: JSON.stringify(data),
-      auth: true,
-    }),
-  get: (slug) => apiFetch(`/api/news/categories/${encodeURIComponent(slug)}/`),
-  update: (slug, data) =>
-    apiFetch(`/api/news/categories/${encodeURIComponent(slug)}/`, {
-      method: "PATCH",
-      body: JSON.stringify(data),
-      auth: true,
-    }),
+  create: async (data) =>
+    unwrapEntity(
+      await apiFetch("/api/news/categories/", {
+        method: "POST",
+        body: JSON.stringify(data),
+        auth: true,
+      })
+    ),
+  get: async (slug) =>
+    unwrapEntity(await apiFetch(`/api/news/categories/${encodeURIComponent(slug)}/`)),
+  update: async (slug, data) =>
+    unwrapEntity(
+      await apiFetch(`/api/news/categories/${encodeURIComponent(slug)}/`, {
+        method: "PATCH",
+        body: JSON.stringify(data),
+        auth: true,
+      })
+    ),
   remove: (slug) =>
     apiFetch(`/api/news/categories/${encodeURIComponent(slug)}/`, {
       method: "DELETE",
@@ -265,19 +288,23 @@ export const districtsApi = {
 // ---------- Editorial Board APIs (/api/news/editorial-board/) ----------
 export const editorialBoardApi = {
   list: async () => unwrapList(await apiFetch("/api/news/editorial-board/")),
-  get: (id) => apiFetch(`/api/news/editorial-board/${id}/`),
-  create: (data) =>
-    apiFetch("/api/news/editorial-board/", {
-      method: "POST",
-      body: JSON.stringify(data),
-      auth: true,
-    }),
-  update: (id, data) =>
-    apiFetch(`/api/news/editorial-board/${id}/`, {
-      method: "PATCH",
-      body: JSON.stringify(data),
-      auth: true,
-    }),
+  get: async (id) => unwrapEntity(await apiFetch(`/api/news/editorial-board/${id}/`)),
+  create: async (data) =>
+    unwrapEntity(
+      await apiFetch("/api/news/editorial-board/", {
+        method: "POST",
+        body: JSON.stringify(data),
+        auth: true,
+      })
+    ),
+  update: async (id, data) =>
+    unwrapEntity(
+      await apiFetch(`/api/news/editorial-board/${id}/`, {
+        method: "PATCH",
+        body: JSON.stringify(data),
+        auth: true,
+      })
+    ),
   remove: (id) =>
     apiFetch(`/api/news/editorial-board/${id}/`, {
       method: "DELETE",
@@ -288,61 +315,80 @@ export const editorialBoardApi = {
 // ---------- Articles APIs (/api/news/articles/) ----------
 export const articlesApi = {
   list: async (params = {}) => unwrapList(await apiFetch(`/api/news/articles/${qs(params)}`)),
-  getPublic: (slug) => apiFetch(`/api/news/articles/${encodeURIComponent(slug)}/`),
-  get: (slug) =>
-    apiFetch(`/api/news/articles/${encodeURIComponent(slug)}/`, { auth: true }),
-  create: (data) =>
-    apiFetch("/api/news/articles/", {
-      method: "POST",
-      body: JSON.stringify(data),
-      auth: true,
-    }),
-  createWithImage: (form) =>
-    apiFetch("/api/news/articles/", {
-      method: "POST",
-      body: form,
-      auth: true,
-      isForm: true,
-    }),
-  update: (slug, data) =>
-    apiFetch(`/api/news/articles/${encodeURIComponent(slug)}/`, {
-      method: "PATCH",
-      body: JSON.stringify(data),
-      auth: true,
-    }),
-  updateWithImage: (slug, form) =>
-    apiFetch(`/api/news/articles/${encodeURIComponent(slug)}/`, {
-      method: "PATCH",
-      body: form,
-      auth: true,
-      isForm: true,
-    }),
+  getPublic: async (slug) =>
+    unwrapEntity(await apiFetch(`/api/news/articles/${encodeURIComponent(slug)}/`)),
+  get: async (slug) =>
+    unwrapEntity(
+      await apiFetch(`/api/news/articles/${encodeURIComponent(slug)}/`, { auth: true })
+    ),
+  create: async (data) =>
+    unwrapEntity(
+      await apiFetch("/api/news/articles/", {
+        method: "POST",
+        body: JSON.stringify(data),
+        auth: true,
+      })
+    ),
+  createWithImage: async (form) =>
+    unwrapEntity(
+      await apiFetch("/api/news/articles/", {
+        method: "POST",
+        body: form,
+        auth: true,
+        isForm: true,
+      })
+    ),
+  update: async (slug, data) =>
+    unwrapEntity(
+      await apiFetch(`/api/news/articles/${encodeURIComponent(slug)}/`, {
+        method: "PATCH",
+        body: JSON.stringify(data),
+        auth: true,
+      })
+    ),
+  updateWithImage: async (slug, form) =>
+    unwrapEntity(
+      await apiFetch(`/api/news/articles/${encodeURIComponent(slug)}/`, {
+        method: "PATCH",
+        body: form,
+        auth: true,
+        isForm: true,
+      })
+    ),
   remove: (slug) =>
     apiFetch(`/api/news/articles/${encodeURIComponent(slug)}/`, {
       method: "DELETE",
       auth: true,
     }),
-  submit: (slug) =>
-    apiFetch(`/api/news/articles/${encodeURIComponent(slug)}/submit/`, {
-      method: "POST",
-      auth: true,
-    }),
-  approve: (slug) =>
-    apiFetch(`/api/news/articles/${encodeURIComponent(slug)}/approve/`, {
-      method: "POST",
-      auth: true,
-    }),
-  reject: (slug, rejection_feedback) =>
-    apiFetch(`/api/news/articles/${encodeURIComponent(slug)}/reject/`, {
-      method: "POST",
-      body: JSON.stringify({ rejection_feedback }),
-      auth: true,
-    }),
-  recall: (slug) =>
-    apiFetch(`/api/news/articles/${encodeURIComponent(slug)}/recall/`, {
-      method: "POST",
-      auth: true,
-    }),
+  submit: async (slug) =>
+    unwrapEntity(
+      await apiFetch(`/api/news/articles/${encodeURIComponent(slug)}/submit/`, {
+        method: "POST",
+        auth: true,
+      })
+    ),
+  approve: async (slug) =>
+    unwrapEntity(
+      await apiFetch(`/api/news/articles/${encodeURIComponent(slug)}/approve/`, {
+        method: "POST",
+        auth: true,
+      })
+    ),
+  reject: async (slug, rejection_feedback) =>
+    unwrapEntity(
+      await apiFetch(`/api/news/articles/${encodeURIComponent(slug)}/reject/`, {
+        method: "POST",
+        body: JSON.stringify({ rejection_feedback }),
+        auth: true,
+      })
+    ),
+  recall: async (slug) =>
+    unwrapEntity(
+      await apiFetch(`/api/news/articles/${encodeURIComponent(slug)}/recall/`, {
+        method: "POST",
+        auth: true,
+      })
+    ),
   trackView: (slug, payload = {}) => {
     const body =
       typeof payload === "string"
@@ -369,33 +415,41 @@ export const adsApi = {
   },
   list: async (slot) =>
     unwrapList(await apiFetch(`/api/news/ads/${qs(slot ? { slot } : {})}`)),
-  get: (id) => apiFetch(`/api/news/ads/${id}/`),
-  create: (data) =>
-    apiFetch("/api/news/ads/", {
-      method: "POST",
-      body: JSON.stringify(data),
-      auth: true,
-    }),
-  createWithImage: (form) =>
-    apiFetch("/api/news/ads/", {
-      method: "POST",
-      body: form,
-      auth: true,
-      isForm: true,
-    }),
-  update: (id, data) =>
-    apiFetch(`/api/news/ads/${id}/`, {
-      method: "PATCH",
-      body: JSON.stringify(data),
-      auth: true,
-    }),
-  updateWithImage: (id, form) =>
-    apiFetch(`/api/news/ads/${id}/`, {
-      method: "PATCH",
-      body: form,
-      auth: true,
-      isForm: true,
-    }),
+  get: async (id) => unwrapEntity(await apiFetch(`/api/news/ads/${id}/`)),
+  create: async (data) =>
+    unwrapEntity(
+      await apiFetch("/api/news/ads/", {
+        method: "POST",
+        body: JSON.stringify(data),
+        auth: true,
+      })
+    ),
+  createWithImage: async (form) =>
+    unwrapEntity(
+      await apiFetch("/api/news/ads/", {
+        method: "POST",
+        body: form,
+        auth: true,
+        isForm: true,
+      })
+    ),
+  update: async (id, data) =>
+    unwrapEntity(
+      await apiFetch(`/api/news/ads/${id}/`, {
+        method: "PATCH",
+        body: JSON.stringify(data),
+        auth: true,
+      })
+    ),
+  updateWithImage: async (id, form) =>
+    unwrapEntity(
+      await apiFetch(`/api/news/ads/${id}/`, {
+        method: "PATCH",
+        body: form,
+        auth: true,
+        isForm: true,
+      })
+    ),
   remove: (id) => apiFetch(`/api/news/ads/${id}/`, { method: "DELETE", auth: true }),
   impression: (id) =>
     apiFetch(`/api/news/ads/${id}/impression/`, { method: "POST" }).catch(() => null),
@@ -407,8 +461,8 @@ export const adsApi = {
 
 // ---------- Analytics APIs (/api/news/analytics/) ----------
 export const analyticsApi = {
-  overview: (r = {}) =>
-    apiFetch(`/api/news/analytics/overview/${qs(r)}`, { auth: true }),
+  overview: async (r = {}) =>
+    unwrapEntity(await apiFetch(`/api/news/analytics/overview/${qs(r)}`, { auth: true })),
   articles: async (r = {}) =>
     unwrapList(await apiFetch(`/api/news/analytics/articles/${qs(r)}`, { auth: true })),
   reporters: async (r = {}) =>
