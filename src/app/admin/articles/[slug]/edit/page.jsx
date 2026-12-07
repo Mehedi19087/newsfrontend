@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
-import { useParams, useRouter } from "next/navigation";
+import Link from "@/lib/router";
+import { useParams, useRouter } from "@/lib/router";
 import { useEffect, useState } from "react";
 import { AdminLayout, PageHeader } from "@/components/admin/AdminLayout.jsx";
 import {
@@ -10,7 +10,7 @@ import {
   categoriesApi,
   districtsApi,
 } from "@/lib/api-client.js";
-import { useAdminAuth } from "@/lib/admin-auth.js";
+import { useAdminAuth } from "@/lib/admin-auth.jsx";
 import { Button, Input, Label, Textarea, Select, Switch } from "@/components/admin/ui.jsx";
 import { categoryDisplayName } from "@/lib/brand.js";
 import { Save, Send, CheckCircle2, RotateCcw, ImagePlus, X, ArrowLeft } from "lucide-react";

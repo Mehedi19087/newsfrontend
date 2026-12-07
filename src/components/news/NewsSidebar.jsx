@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/lib/router";
 import { useState, useMemo } from "react";
 import { Clock, Flame, ArrowRight } from "lucide-react";
 import PublicAd from "./PublicAd";

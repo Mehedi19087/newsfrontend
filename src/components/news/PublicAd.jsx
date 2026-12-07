@@ -1,6 +1,6 @@
-"use client";
 import { useEffect, useRef, useState } from "react";
 import { safeUrl } from "@/lib/news-format";
+import { API_BASE } from "@/lib/news";
 
 export default function PublicAd({ slot = "BANNER_TOP" }) {
   const [ad, setAd] = useState(null);
@@ -9,7 +9,7 @@ export default function PublicAd({ slot = "BANNER_TOP" }) {
 
   useEffect(() => {
     const controller = new AbortController();
-    fetch(`/api/news/ads?slot=${encodeURIComponent(slot)}`, {
+    fetch(`${API_BASE}/api/news/ads/?slot=${encodeURIComponent(slot)}`, {
       signal: controller.signal,
     })
       .then((r) => (r.ok ? r.json() : []))
@@ -29,7 +29,7 @@ export default function PublicAd({ slot = "BANNER_TOP" }) {
       ([entry]) => {
         if (entry.isIntersecting && impressed.current !== ad.id) {
           impressed.current = ad.id;
-          fetch(`/api/news/ads/${ad.id}/impression`, { method: "POST" }).catch(
+          fetch(`${API_BASE}/api/news/ads/${ad.id}/impression/`, { method: "POST" }).catch(
             () => {}
           );
           observer.disconnect();
@@ -74,7 +74,7 @@ export default function PublicAd({ slot = "BANNER_TOP" }) {
           rel="noopener sponsored"
           aria-label={`${ad.title || "Advertisement"} — Sponsored`}
           onClick={() => {
-            fetch(`/api/news/ads/${ad.id}/click`, {
+            fetch(`${API_BASE}/api/news/ads/${ad.id}/click/`, {
               method: "POST",
               keepalive: true,
             }).catch(() => {});

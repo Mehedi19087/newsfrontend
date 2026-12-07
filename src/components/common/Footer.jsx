@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/lib/router";
 import { ArrowUp, Mail, MapPin, ShieldCheck } from "lucide-react";
 import { BRAND, SITE_URL } from "@/lib/brand";
 import { FacebookIcon, YouTubeIcon, TwitterIcon } from "@/components/common/SocialIcons";

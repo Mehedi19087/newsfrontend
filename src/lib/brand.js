@@ -1,5 +1,6 @@
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://www.padmanews24.com"
+  (typeof import.meta !== "undefined" && import.meta.env?.VITE_SITE_URL) ||
+  "https://www.padmanews24.com"
 ).replace(/\/+$/, "");
 
 export const BRAND = {

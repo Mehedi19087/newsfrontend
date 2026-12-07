@@ -1,8 +1,7 @@
 // Admin & Staff REST API client for PADMA NEWS 24 (https://api.padmanews24.com)
 
 export const API_BASE = (
-  process.env.NEXT_PUBLIC_NEWS_API_BASE_URL ||
-  process.env.NEWS_API_BASE_URL ||
+  (typeof import.meta !== "undefined" && import.meta.env?.VITE_API_BASE_URL) ||
   "https://api.padmanews24.com"
 ).replace(/\/+$/, "");
 

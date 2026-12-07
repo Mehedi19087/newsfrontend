@@ -1,11 +1,11 @@
 "use client";
 
-import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import Link from "@/lib/router";
+import { useRouter, useSearchParams } from "@/lib/router";
 import { Suspense, useCallback, useEffect, useState } from "react";
 import { AdminLayout, PageHeader } from "@/components/admin/AdminLayout.jsx";
 import { articlesApi, isEditorRole } from "@/lib/api-client.js";
-import { useAdminAuth } from "@/lib/admin-auth.js";
+import { useAdminAuth } from "@/lib/admin-auth.jsx";
 import { Button, Input, Badge, Dialog } from "@/components/admin/ui.jsx";
 import { categoryDisplayName } from "@/lib/brand.js";
 import {

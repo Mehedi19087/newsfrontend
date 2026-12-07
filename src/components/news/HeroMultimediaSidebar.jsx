@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef } from "react";
-import Link from "next/link";
+import Link from "@/lib/router";
 import { Play, Pause, Volume2, VolumeX, Headphones, Film } from "lucide-react";
 import VideoPlayer from "@/components/news/VideoPlayer";
 import { toBanglaDigits } from "@/lib/brand";

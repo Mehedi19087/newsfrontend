@@ -1,9 +1,8 @@
-import { cache } from "react";
 import { normalizeArticle, decodeSegment } from "./news-format.js";
 import { categoryOrder } from "./navigation.js";
 
 export const API_BASE = (
-  process.env.NEWS_API_BASE_URL ||
+  (typeof import.meta !== "undefined" && import.meta.env?.VITE_API_BASE_URL) ||
   "https://api.padmanews24.com"
 ).replace(/\/+$/, "");
 
@@ -44,7 +43,7 @@ async function list(path) {
   return rows;
 }
 
-export const getNewsDataset = cache(async () => {
+export async function getNewsDataset() {
   const results = await Promise.allSettled([list("categories/"), list("articles/")]);
   const categories =
     results[0].status === "fulfilled"
@@ -83,9 +82,9 @@ export const getNewsDataset = cache(async () => {
     }),
     error: results.some((r) => r.status === "rejected"),
   };
-});
+}
 
-export const getArticle = cache(async (slug) => {
+export async function getArticle(slug) {
   try {
     const payload = await newsRequest(
       `articles/${encodeURIComponent(decodeSegment(slug))}/`
@@ -109,9 +108,9 @@ export const getArticle = cache(async (slug) => {
       notFound: error.status === 404,
     };
   }
-});
+}
 
-export const getCategoryArticles = cache(async (slug, district = "") => {
+export async function getCategoryArticles(slug, district = "") {
   const query = new URLSearchParams({
     category: slug,
     ...(district ? { district } : {}),
@@ -127,20 +126,20 @@ export const getCategoryArticles = cache(async (slug, district = "") => {
   } catch {
     return { articles: [], error: true };
   }
-});
+}
 
-export const getEditorialBoard = cache(async () => {
+export async function getEditorialBoard() {
   try {
     return await list("editorial-board/");
   } catch {
     return [];
   }
-});
+}
 
-export const getDistrictsList = cache(async () => {
+export async function getDistrictsList() {
   try {
     return await list("districts/");
   } catch {
     return [];
   }
-});
+}

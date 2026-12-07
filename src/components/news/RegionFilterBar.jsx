@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import Link from "@/lib/router";
+import { useRouter } from "@/lib/router";
 import { useState, useMemo } from "react";
 import { MapPin, Search, RotateCcw } from "lucide-react";
 import {

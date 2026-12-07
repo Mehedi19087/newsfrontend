@@ -1,7 +1,6 @@
-"use client";
-
 import { useEffect } from "react";
 import { inferReferrerType } from "@/lib/news-format";
+import { API_BASE } from "@/lib/news";
 
 export function formatTime(value) {
   if (!Number.isFinite(value) || value < 0) return "00:00";
@@ -11,7 +10,7 @@ export function formatTime(value) {
 }
 
 /**
- * Tracks browser article views via POST /api/news/articles/{slug}/view.
+ * Tracks browser article views via POST /api/news/articles/{slug}/view/.
  */
 export default function ArticleReader({ id }) {
   useEffect(() => {
@@ -19,7 +18,7 @@ export default function ArticleReader({ id }) {
     const controller = new AbortController();
     const referrerUrl = document.referrer || "";
     const referrer = inferReferrerType(referrerUrl);
-    fetch(`/api/news/articles/${encodeURIComponent(id)}/view`, {
+    fetch(`${API_BASE}/api/news/articles/${encodeURIComponent(id)}/view/`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({

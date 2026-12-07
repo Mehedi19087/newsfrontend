@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import Link from "@/lib/router";
+import { usePathname, useRouter } from "@/lib/router";
 import { useEffect, useState } from "react";
 import {
   LayoutDashboard,
@@ -18,7 +18,7 @@ import {
   X,
   ExternalLink,
 } from "lucide-react";
-import { useAdminAuth } from "@/lib/admin-auth.js";
+import { useAdminAuth } from "@/lib/admin-auth.jsx";
 import { clearTokens, isOwnerRole } from "@/lib/api-client.js";
 
 const BASE_NAV = [

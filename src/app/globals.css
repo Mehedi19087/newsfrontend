@@ -52,6 +52,8 @@
   --ink: #111827;
   --ink-soft: #4b5563;
   --rule: #e2e6e2;
+  --font-hind-siliguri: "Hind Siliguri";
+  --font-noto-serif-bengali: "Noto Serif Bengali";
   --font-bangla: var(--font-hind-siliguri), "ajpFont", system-ui, -apple-system, sans-serif;
   --font-display-bn: var(--font-noto-serif-bengali), "ajpFont", Georgia, serif;
 }

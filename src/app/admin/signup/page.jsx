@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/lib/router";
 import { useState } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { authApi, ApiError } from "@/lib/api-client.js";

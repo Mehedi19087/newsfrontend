@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/lib/router";
 import { RefreshCw, Newspaper } from "lucide-react";
 
 export default function NewsState({ error = false, emptyText = "এই মুহূর্তে কোনো প্রকাশিত সংবাদ পাওয়া যায়নি।" }) {

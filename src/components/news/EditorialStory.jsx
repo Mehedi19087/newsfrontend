@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import Link from "@/lib/router";
 import { Play, Headphones, Clock } from "lucide-react";
 import {
   BRAND,
