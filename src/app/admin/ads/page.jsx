@@ -109,6 +109,18 @@ export default function AdsPage() {
       setError("Advertisement title is required.");
       return;
     }
+    if (!targetUrl.trim()) {
+      setError("Destination URL is required.");
+      return;
+    }
+    if (!endDate) {
+      setError("End date is required.");
+      return;
+    }
+    if (startDate && endDate < startDate) {
+      setError("End date must be on or after start date.");
+      return;
+    }
     if (!editingId && !imageFile) {
       setError("Please upload an advertisement image.");
       return;
@@ -238,10 +250,11 @@ export default function AdsPage() {
               <Select id="slot" value={slot} onChange={setSlot} options={SLOTS} />
             </div>
             <div>
-              <Label htmlFor="target_url">Destination URL</Label>
+              <Label htmlFor="target_url">Destination URL *</Label>
               <Input
                 id="target_url"
                 type="url"
+                required
                 value={targetUrl}
                 onChange={(e) => setTargetUrl(e.target.value)}
                 placeholder="https://example.com"
@@ -260,10 +273,11 @@ export default function AdsPage() {
               />
             </div>
             <div>
-              <Label htmlFor="end_date">End Date (optional)</Label>
+              <Label htmlFor="end_date">End Date *</Label>
               <Input
                 id="end_date"
                 type="date"
+                required
                 value={endDate}
                 onChange={(e) => setEndDate(e.target.value)}
               />

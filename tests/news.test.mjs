@@ -148,14 +148,15 @@ test("failed news requests produce an error state with no sample news", async (t
   assert.deepEqual(data.categories, []);
 });
 
-test("detail lookups encode a Bangla slug exactly once and distinguish missing from failed", async (t) => {
+test("detail lookups unwrap { data }, encode a Bangla slug once, and distinguish missing from failed", async (t) => {
   let requested = "";
   t.mock.method(globalThis, "fetch", async (url) => {
     requested = url;
-    return json(article);
+    return json({ data: article });
   });
   const data = await getArticle(encodeURIComponent(article.slug));
   assert.equal(data.article.id, article.slug);
+  assert.equal(data.article.title, article.title);
   assert.ok(requested.endsWith(encodeURIComponent(article.slug) + "/"));
   globalThis.fetch = async () => json({}, 404);
   assert.equal((await getArticle("missing")).notFound, true);

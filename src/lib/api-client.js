@@ -472,37 +472,3 @@ export const analyticsApi = {
   categories: async (r = {}) =>
     unwrapList(await apiFetch(`/api/news/analytics/categories/${qs(r)}`, { auth: true })),
 };
-
-// ---------- Optional Facebook APIs (guarded if enabled on backend) ----------
-export const facebookApi = {
-  getAuthUrl: () => apiFetch("/api/news/facebook/connect/", { auth: true }),
-  getPages: async () => unwrapList(await apiFetch("/api/news/facebook/pages/", { auth: true })),
-  connectWithToken: (data) =>
-    apiFetch("/api/news/facebook/pages/", {
-      method: "POST",
-      body: JSON.stringify(data),
-      auth: true,
-    }),
-  updatePage: (id, data) =>
-    apiFetch(`/api/news/facebook/pages/${id}/`, {
-      method: "PATCH",
-      body: JSON.stringify(data),
-      auth: true,
-    }),
-  disconnectPage: (id) =>
-    apiFetch(`/api/news/facebook/pages/${id}/`, {
-      method: "DELETE",
-      auth: true,
-    }),
-  generatePhotocard: (slug) =>
-    apiFetch(`/api/news/articles/${encodeURIComponent(slug)}/photocard/`, {
-      method: "POST",
-      auth: true,
-    }),
-  publishToFacebook: (slug, pageId) =>
-    apiFetch(`/api/news/articles/${encodeURIComponent(slug)}/facebook-publish/`, {
-      method: "POST",
-      body: JSON.stringify(pageId ? { page_id: pageId } : {}),
-      auth: true,
-    }),
-};

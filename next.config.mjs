@@ -9,10 +9,6 @@ const nextConfig = {
         protocol: "https",
         hostname: "api.padmanews24.com",
       },
-      {
-        protocol: "https",
-        hostname: "res.cloudinary.com",
-      },
     ],
   },
   turbopack: {

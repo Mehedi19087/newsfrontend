@@ -39,6 +39,7 @@ export default function EditArticlePage() {
   const [authorLabel, setAuthorLabel] = useState("");
   const [isBreaking, setIsBreaking] = useState(false);
   const [currentImage, setCurrentImage] = useState("");
+  const [imageRemoved, setImageRemoved] = useState(false);
   const [imageFile, setImageFile] = useState(null);
   const [imagePreview, setImagePreview] = useState("");
 
@@ -62,6 +63,7 @@ export default function EditArticlePage() {
         setAuthorLabel(art.author_label || "");
         setIsBreaking(Boolean(art.is_breaking));
         setCurrentImage(art.featured_image || art.featured_image_url || "");
+        setImageRemoved(false);
       })
       .catch((err) => setError(err.message || "Failed to load article."))
       .finally(() => setLoading(false));
@@ -84,6 +86,7 @@ export default function EditArticlePage() {
       return;
     }
     setImageFile(file);
+    setImageRemoved(false);
     setImagePreview(URL.createObjectURL(file));
   };
 
@@ -122,6 +125,7 @@ export default function EditArticlePage() {
             district_ids:
               districtId && districtId !== "none" ? [Number(districtId)] : [],
             ...(authorLabel ? { author_label: authorLabel } : {}),
+            ...(imageRemoved ? { featured_image: null } : {}),
             is_breaking: isBreaking,
           });
         }
@@ -129,6 +133,9 @@ export default function EditArticlePage() {
         if (mode === "SUBMIT") {
           await articlesApi.submit(slug);
         } else if (mode === "PUBLISH" && isEditor) {
+          if (article?.status === "REJECTED") {
+            await articlesApi.recall(slug);
+          }
           await articlesApi.approve(slug);
         }
       }
@@ -245,6 +252,7 @@ export default function EditArticlePage() {
                   setImageFile(null);
                   setImagePreview("");
                   setCurrentImage("");
+                  setImageRemoved(true);
                 }}
                 className="absolute top-2 right-2 bg-black/70 hover:bg-black text-white p-1 rounded-full cursor-pointer"
               >

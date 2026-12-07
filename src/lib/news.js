@@ -87,10 +87,19 @@ export const getNewsDataset = cache(async () => {
 
 export const getArticle = cache(async (slug) => {
   try {
+    const payload = await newsRequest(
+      `articles/${encodeURIComponent(decodeSegment(slug))}/`
+    );
+    const raw =
+      payload &&
+      typeof payload === "object" &&
+      payload.data &&
+      typeof payload.data === "object" &&
+      !Array.isArray(payload.data)
+        ? payload.data
+        : payload;
     return {
-      article: normalizeArticle(
-        await newsRequest(`articles/${encodeURIComponent(decodeSegment(slug))}/`)
-      ),
+      article: normalizeArticle(raw),
       error: false,
     };
   } catch (error) {
