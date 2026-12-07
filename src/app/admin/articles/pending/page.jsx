@@ -114,9 +114,13 @@ export default function PendingArticlesPage() {
           {items.map((a) => {
             const authorName =
               [a.author?.first_name, a.author?.last_name].filter(Boolean).join(" ") ||
+              a.author_name ||
+              a.author_email ||
               a.author?.email ||
+              a.author_label_display ||
               "Staff";
             const isExpanded = expandedSlug === a.slug;
+            const thumb = a.featured_image || a.featured_image_url;
 
             return (
               <div
@@ -137,10 +141,10 @@ export default function PendingArticlesPage() {
                       Submitted: {new Date(a.created_at).toLocaleDateString("en-GB")}
                     </p>
 
-                    {a.featured_image_url && (
+                    {thumb && (
                       <div className="mt-3">
                         <img
-                          src={a.featured_image_url}
+                          src={thumb}
                           alt=""
                           className="h-32 rounded border object-cover"
                         />

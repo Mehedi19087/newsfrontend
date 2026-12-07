@@ -6,10 +6,15 @@ import { AdminLayout, PageHeader } from "@/components/admin/AdminLayout.jsx";
 import { adsApi } from "@/lib/api-client.js";
 import { Button, Input, Label, Select, Switch, Badge } from "@/components/admin/ui.jsx";
 
+const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
+const ACCEPTED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
+
 const SLOTS = [
   { value: "BANNER_TOP", label: "Header Leaderboard (BANNER_TOP)" },
   { value: "SIDEBAR", label: "Right Rail Sidebar (SIDEBAR)" },
   { value: "IN_ARTICLE", label: "In-Article Placement (IN_ARTICLE)" },
+  { value: "HOME_IN_FEED", label: "Home In-Feed Banner (HOME_IN_FEED)" },
+  { value: "HOME_BOTTOM", label: "Home Bottom Banner (HOME_BOTTOM)" },
 ];
 
 export default function AdsPage() {
@@ -23,6 +28,8 @@ export default function AdsPage() {
   const [title, setTitle] = useState("");
   const [slot, setSlot] = useState("BANNER_TOP");
   const [targetUrl, setTargetUrl] = useState("");
+  const [startDate, setStartDate] = useState("");
+  const [endDate, setEndDate] = useState("");
   const [isActive, setIsActive] = useState(true);
   const [imageFile, setImageFile] = useState(null);
   const [imagePreview, setImagePreview] = useState("");
@@ -61,6 +68,8 @@ export default function AdsPage() {
     setTitle("");
     setSlot("BANNER_TOP");
     setTargetUrl("");
+    setStartDate("");
+    setEndDate("");
     setIsActive(true);
     setImageFile(null);
     setImagePreview("");
@@ -72,13 +81,24 @@ export default function AdsPage() {
     setTitle(ad.title || "");
     setSlot(ad.slot || "BANNER_TOP");
     setTargetUrl(ad.target_url || "");
+    setStartDate(ad.start_date ? String(ad.start_date).slice(0, 10) : "");
+    setEndDate(ad.end_date ? String(ad.end_date).slice(0, 10) : "");
     setIsActive(Boolean(ad.is_active));
-    setImagePreview(ad.image_url || "");
+    setImagePreview(ad.image || ad.image_url || "");
     setShowForm(true);
   };
 
   const handleImageChange = (file) => {
     if (!file) return;
+    if (!ACCEPTED_IMAGE_TYPES.includes(file.type)) {
+      setError("Please upload a JPG, PNG, or WebP image.");
+      return;
+    }
+    if (file.size > MAX_IMAGE_SIZE) {
+      setError("Advertisement image size must not exceed 5 MB.");
+      return;
+    }
+    setError(null);
     setImageFile(file);
     setImagePreview(URL.createObjectURL(file));
   };
@@ -103,6 +123,8 @@ export default function AdsPage() {
         form.append("title", title.trim());
         form.append("slot", slot);
         form.append("target_url", targetUrl.trim());
+        if (startDate) form.append("start_date", startDate);
+        if (endDate) form.append("end_date", endDate);
         form.append("is_active", String(isActive));
         form.append("image", imageFile);
 
@@ -116,6 +138,8 @@ export default function AdsPage() {
           title: title.trim(),
           slot,
           target_url: targetUrl.trim(),
+          ...(startDate ? { start_date: startDate } : {}),
+          ...(endDate ? { end_date: endDate } : {}),
           is_active: isActive,
         });
       }
@@ -154,7 +178,7 @@ export default function AdsPage() {
     <AdminLayout>
       <PageHeader
         title="Advertisement Management"
-        description="Control banner, sidebar, and in-article commercial placements"
+        description="Control leaderboard, sidebar, in-feed, in-article, and bottom slots"
       >
         <Button variant="outline" size="sm" onClick={load} disabled={loading}>
           <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin" : ""}`} />
@@ -204,7 +228,7 @@ export default function AdsPage() {
               required
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="e.g. Global Energy Forum Campaign"
+              placeholder="e.g. Padma News Special Campaign"
             />
           </div>
 
@@ -225,8 +249,29 @@ export default function AdsPage() {
             </div>
           </div>
 
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <Label htmlFor="start_date">Start Date (optional)</Label>
+              <Input
+                id="start_date"
+                type="date"
+                value={startDate}
+                onChange={(e) => setStartDate(e.target.value)}
+              />
+            </div>
+            <div>
+              <Label htmlFor="end_date">End Date (optional)</Label>
+              <Input
+                id="end_date"
+                type="date"
+                value={endDate}
+                onChange={(e) => setEndDate(e.target.value)}
+              />
+            </div>
+          </div>
+
           <div>
-            <Label>Creative Image *</Label>
+            <Label>Creative Image * (JPG, PNG, WebP · max 5 MB)</Label>
             {imagePreview ? (
               <div className="relative border rounded p-2 bg-neutral-50 max-w-sm">
                 <img src={imagePreview} alt="" className="max-h-40 object-contain mx-auto" />
@@ -247,7 +292,7 @@ export default function AdsPage() {
                 <span className="text-xs text-neutral-600">Select image file</span>
                 <input
                   type="file"
-                  accept="image/*"
+                  accept={ACCEPTED_IMAGE_TYPES.join(",")}
                   onChange={(e) => handleImageChange(e.target.files?.[0] || null)}
                   className="hidden"
                 />
@@ -319,77 +364,80 @@ export default function AdsPage() {
                   </td>
                 </tr>
               ) : (
-                items.map((ad) => (
-                  <tr key={ad.id} className="hover:bg-neutral-50 transition-colors">
-                    <td className="px-4 py-3">
-                      <div className="flex items-center gap-3">
-                        {ad.image_url && (
-                          <img
-                            src={ad.image_url}
-                            alt=""
-                            className="w-12 h-12 rounded border object-contain bg-neutral-50 shrink-0"
-                          />
-                        )}
-                        <div className="min-w-0">
-                          <p className="font-semibold text-neutral-900 text-sm truncate">
-                            {ad.title}
-                          </p>
-                          {ad.target_url && (
-                            <a
-                              href={ad.target_url}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="text-[11px] text-blue-600 hover:underline inline-flex items-center gap-1 mt-0.5 truncate max-w-xs"
-                            >
-                              <ExternalLink className="w-3 h-3 shrink-0" />
-                              {ad.target_url}
-                            </a>
+                items.map((ad) => {
+                  const thumb = ad.image || ad.image_url;
+                  return (
+                    <tr key={ad.id} className="hover:bg-neutral-50 transition-colors">
+                      <td className="px-4 py-3">
+                        <div className="flex items-center gap-3">
+                          {thumb && (
+                            <img
+                              src={thumb}
+                              alt=""
+                              className="w-12 h-12 rounded border object-contain bg-neutral-50 shrink-0"
+                            />
                           )}
+                          <div className="min-w-0">
+                            <p className="font-semibold text-neutral-900 text-sm truncate">
+                              {ad.title}
+                            </p>
+                            {ad.target_url && (
+                              <a
+                                href={ad.target_url}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="text-[11px] text-blue-600 hover:underline inline-flex items-center gap-1 mt-0.5 truncate max-w-xs"
+                              >
+                                <ExternalLink className="w-3 h-3 shrink-0" />
+                                {ad.target_url}
+                              </a>
+                            )}
+                          </div>
                         </div>
-                      </div>
-                    </td>
-                    <td className="px-4 py-3 text-neutral-600 font-mono whitespace-nowrap">
-                      {ad.slot}
-                    </td>
-                    <td className="px-4 py-3 text-neutral-600 whitespace-nowrap">
-                      <span>{(ad.impressions || 0).toLocaleString("en-GB")} views</span> •{" "}
-                      <span>{(ad.clicks || 0).toLocaleString("en-GB")} clicks</span>
-                    </td>
-                    <td className="px-4 py-3 whitespace-nowrap">
-                      <button
-                        type="button"
-                        onClick={() => handleToggle(ad)}
-                        className="cursor-pointer"
-                      >
-                        {ad.is_active ? (
-                          <Badge variant="success">Active</Badge>
-                        ) : (
-                          <Badge variant="secondary">Paused</Badge>
-                        )}
-                      </button>
-                    </td>
-                    <td className="px-4 py-3 text-right whitespace-nowrap">
-                      <div className="flex items-center justify-end gap-1">
+                      </td>
+                      <td className="px-4 py-3 text-neutral-600 font-mono whitespace-nowrap">
+                        {ad.slot}
+                      </td>
+                      <td className="px-4 py-3 text-neutral-600 whitespace-nowrap">
+                        <span>{(ad.impressions || 0).toLocaleString("en-GB")} views</span> •{" "}
+                        <span>{(ad.clicks || 0).toLocaleString("en-GB")} clicks</span>
+                      </td>
+                      <td className="px-4 py-3 whitespace-nowrap">
                         <button
                           type="button"
-                          onClick={() => startEdit(ad)}
-                          className="p-1.5 text-neutral-500 hover:text-neutral-900 rounded hover:bg-neutral-100"
-                          title="Edit"
+                          onClick={() => handleToggle(ad)}
+                          className="cursor-pointer"
                         >
-                          <Pencil className="w-4 h-4" />
+                          {ad.is_active ? (
+                            <Badge variant="success">Active</Badge>
+                          ) : (
+                            <Badge variant="secondary">Paused</Badge>
+                          )}
                         </button>
-                        <button
-                          type="button"
-                          onClick={() => handleDelete(ad.id)}
-                          className="p-1.5 text-red-500 hover:text-red-700 rounded hover:bg-red-50"
-                          title="Delete"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))
+                      </td>
+                      <td className="px-4 py-3 text-right whitespace-nowrap">
+                        <div className="flex items-center justify-end gap-1">
+                          <button
+                            type="button"
+                            onClick={() => startEdit(ad)}
+                            className="p-1.5 text-neutral-500 hover:text-neutral-900 rounded hover:bg-neutral-100"
+                            title="Edit"
+                          >
+                            <Pencil className="w-4 h-4" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleDelete(ad.id)}
+                            className="p-1.5 text-red-500 hover:text-red-700 rounded hover:bg-red-50"
+                            title="Delete"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })
               )}
             </tbody>
           </table>

@@ -13,10 +13,10 @@ import {
   Eye,
   Megaphone,
   FolderTree,
+  Users2,
   BarChart3,
   ArrowRight,
 } from "lucide-react";
-import { FacebookIcon } from "@/components/common/SocialIcons.jsx";
 
 export default function AdminDashboardPage() {
   const { user } = useAdminAuth();
@@ -181,16 +181,16 @@ export default function AdminDashboardPage() {
           </Card>
         </Link>
 
-        <Link href="/admin/facebook">
+        <Link href="/admin/editorial-board">
           <Card className="hover:border-neutral-400 transition-all cursor-pointer h-full">
             <CardContent className="p-5 flex items-start gap-4">
-              <div className="p-2.5 rounded-lg bg-blue-50 text-blue-700">
-                <FacebookIcon size={20} className="w-5 h-5" />
+              <div className="p-2.5 rounded-lg bg-emerald-50 text-[#167A37]">
+                <Users2 className="w-5 h-5" />
               </div>
               <div className="flex-1 min-w-0">
-                <h3 className="font-semibold text-neutral-900 text-sm">Facebook Automation</h3>
+                <h3 className="font-semibold text-neutral-900 text-sm">Editorial Board</h3>
                 <p className="text-xs text-neutral-500 mt-1">
-                  Connect Facebook Pages and share dispatches with automated AI photocards.
+                  Manage editors, advisory roles, and About page editorial board profiles.
                 </p>
               </div>
               <ArrowRight className="w-4 h-4 text-neutral-400 shrink-0 self-center" />

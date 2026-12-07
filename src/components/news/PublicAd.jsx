@@ -13,8 +13,10 @@ export default function PublicAd({ slot = "BANNER_TOP" }) {
       signal: controller.signal,
     })
       .then((r) => (r.ok ? r.json() : []))
-      .then((data) => {
-        const list = Array.isArray(data) ? data : data?.results || [];
+      .then((payload) => {
+        const list = Array.isArray(payload)
+          ? payload
+          : payload?.data || payload?.results || [];
         setAd(list[0] || null);
       })
       .catch(() => {});
@@ -27,7 +29,9 @@ export default function PublicAd({ slot = "BANNER_TOP" }) {
       ([entry]) => {
         if (entry.isIntersecting && impressed.current !== ad.id) {
           impressed.current = ad.id;
-          fetch(`/api/news/ads/${ad.id}/impression`, { method: "POST" }).catch(() => {});
+          fetch(`/api/news/ads/${ad.id}/impression`, { method: "POST" }).catch(
+            () => {}
+          );
           observer.disconnect();
         }
       },
@@ -37,26 +41,35 @@ export default function PublicAd({ slot = "BANNER_TOP" }) {
     return () => observer.disconnect();
   }, [ad]);
 
-  if (!ad || !safeUrl(ad.image_url) || !safeUrl(ad.target_url)) return null;
+  const imgSrc = safeUrl(ad?.image || ad?.image_url);
+  const target = safeUrl(ad?.target_url);
+  if (!ad || !imgSrc || !target) return null;
 
-  const isBanner = slot === "BANNER_TOP";
+  const isBanner =
+    slot === "BANNER_TOP" || slot === "HOME_IN_FEED" || slot === "HOME_BOTTOM";
 
   return (
     <aside
       aria-label="Advertisement"
       className={`public-ad ${
         isBanner
-          ? "w-full border-b border-[#e2e6e2] dark:border-[#24303e] bg-[#f8faf8]/70 dark:bg-[#121a23] py-3"
+          ? "w-full border-y border-[#e2e6e2] dark:border-[#24303e] bg-[#f8faf8]/70 dark:bg-[#121a23] py-3 my-4"
           : "my-4 border border-[#e2e6e2] dark:border-[#24303e] bg-white dark:bg-[#121a23] p-3"
       }`}
     >
-      <div className={isBanner ? "site-container flex flex-col items-center" : "flex flex-col items-center"}>
+      <div
+        className={
+          isBanner
+            ? "site-container flex flex-col items-center"
+            : "flex flex-col items-center"
+        }
+      >
         <span className="mb-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#7A756B] dark:text-gray-400">
           Advertisement
         </span>
         <a
           ref={anchor}
-          href={safeUrl(ad.target_url)}
+          href={target}
           target="_blank"
           rel="noopener sponsored"
           aria-label={`${ad.title || "Advertisement"} — Sponsored`}
@@ -69,7 +82,7 @@ export default function PublicAd({ slot = "BANNER_TOP" }) {
           className="block overflow-hidden"
         >
           <img
-            src={safeUrl(ad.image_url)}
+            src={imgSrc}
             alt={ad.title || "Advertisement"}
             loading="lazy"
             className={

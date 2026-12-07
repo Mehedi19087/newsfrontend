@@ -4,14 +4,18 @@ import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AdminLayout, PageHeader } from "@/components/admin/AdminLayout.jsx";
-import { isEditorRole, articlesApi, categoriesApi } from "@/lib/api-client.js";
+import {
+  isEditorRole,
+  articlesApi,
+  categoriesApi,
+  districtsApi,
+} from "@/lib/api-client.js";
 import { useAdminAuth } from "@/lib/admin-auth.js";
 import { Button, Input, Label, Textarea, Select, Switch } from "@/components/admin/ui.jsx";
-import { districts } from "@/lib/districts.js";
 import { categoryDisplayName } from "@/lib/brand.js";
-import { Save, Send, CheckCircle2, ImagePlus, X, ArrowLeft } from "lucide-react";
+import { Save, Send, CheckCircle2, RotateCcw, ImagePlus, X, ArrowLeft } from "lucide-react";
 
-const MAX_IMAGE_SIZE = 8 * 1024 * 1024;
+const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
 const ACCEPTED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
 export default function EditArticlePage() {
@@ -22,6 +26,7 @@ export default function EditArticlePage() {
 
   const [article, setArticle] = useState(null);
   const [cats, setCats] = useState([]);
+  const [districtOptions, setDistrictOptions] = useState([]);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState(null);
@@ -30,10 +35,9 @@ export default function EditArticlePage() {
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
   const [categoryId, setCategoryId] = useState("");
-  const [districtSlug, setDistrictSlug] = useState("none");
+  const [districtId, setDistrictId] = useState("none");
+  const [authorLabel, setAuthorLabel] = useState("");
   const [isBreaking, setIsBreaking] = useState(false);
-  const [aiSummary, setAiSummary] = useState("");
-  const [audioFileUrl, setAudioFileUrl] = useState("");
   const [currentImage, setCurrentImage] = useState("");
   const [imageFile, setImageFile] = useState(null);
   const [imagePreview, setImagePreview] = useState("");
@@ -42,18 +46,22 @@ export default function EditArticlePage() {
 
   useEffect(() => {
     if (!slug) return;
-    Promise.all([articlesApi.get(slug), categoriesApi.list()])
-      .then(([art, c]) => {
+    Promise.all([
+      articlesApi.get(slug),
+      categoriesApi.list(),
+      districtsApi.list().catch(() => []),
+    ])
+      .then(([art, c, d]) => {
         setArticle(art);
         setCats(Array.isArray(c) ? c : []);
+        setDistrictOptions(Array.isArray(d) ? d : []);
         setTitle(art.title || "");
         setContent(art.content || "");
         setCategoryId(art.category ? String(art.category.id) : "");
-        setDistrictSlug(art.districts?.[0]?.slug || "none");
+        setDistrictId(art.districts?.[0]?.id ? String(art.districts[0].id) : "none");
+        setAuthorLabel(art.author_label || "");
         setIsBreaking(Boolean(art.is_breaking));
-        setAiSummary(art.ai_summary || "");
-        setAudioFileUrl(art.audio_file_url || "");
-        setCurrentImage(art.featured_image_url || "");
+        setCurrentImage(art.featured_image || art.featured_image_url || "");
       })
       .catch((err) => setError(err.message || "Failed to load article."))
       .finally(() => setLoading(false));
@@ -72,7 +80,7 @@ export default function EditArticlePage() {
       return;
     }
     if (file.size > MAX_IMAGE_SIZE) {
-      setError("Image size must not exceed 8 MB.");
+      setError("Image size must not exceed 5 MB.");
       return;
     }
     setImageFile(file);
@@ -91,41 +99,44 @@ export default function EditArticlePage() {
     setSuccess(false);
 
     try {
-      if (imageFile) {
-        const form = new FormData();
-        form.append("title", title.trim());
-        form.append("content", content.trim());
-        form.append("category_id", categoryId);
-        if (districtSlug && districtSlug !== "none") {
-          form.append("districts", districtSlug);
-        }
-        form.append("is_breaking", String(isBreaking));
-        form.append("ai_summary", aiSummary.trim());
-        form.append("audio_file_url", audioFileUrl.trim());
-        form.append("image", imageFile);
-        await articlesApi.updateWithImage(slug, form);
+      if (mode === "RECALL") {
+        await articlesApi.recall(slug);
       } else {
-        await articlesApi.update(slug, {
-          title: title.trim(),
-          content: content.trim(),
-          category_id: Number(categoryId),
-          is_breaking: isBreaking,
-          ai_summary: aiSummary.trim(),
-          audio_file_url: audioFileUrl.trim(),
-        });
-      }
+        if (imageFile) {
+          const form = new FormData();
+          form.append("title", title.trim());
+          form.append("content", content.trim());
+          form.append("category_id", String(categoryId));
+          if (districtId && districtId !== "none") {
+            form.append("district_ids", String(districtId));
+          }
+          if (authorLabel) form.append("author_label", authorLabel);
+          form.append("is_breaking", String(isBreaking));
+          form.append("featured_image", imageFile);
+          await articlesApi.updateWithImage(slug, form);
+        } else {
+          await articlesApi.update(slug, {
+            title: title.trim(),
+            content: content.trim(),
+            category_id: Number(categoryId),
+            district_ids:
+              districtId && districtId !== "none" ? [Number(districtId)] : [],
+            ...(authorLabel ? { author_label: authorLabel } : {}),
+            is_breaking: isBreaking,
+          });
+        }
 
-      if (mode === "SUBMIT") {
-        await articlesApi.submit(slug);
-      } else if (mode === "PUBLISH" && isEditor) {
-        await articlesApi.submit(slug);
-        await articlesApi.approve(slug);
+        if (mode === "SUBMIT") {
+          await articlesApi.submit(slug);
+        } else if (mode === "PUBLISH" && isEditor) {
+          await articlesApi.approve(slug);
+        }
       }
 
       setSuccess(true);
       setTimeout(() => {
         router.push("/admin/articles");
-      }, 1200);
+      }, 900);
     } catch (err) {
       setError(err.message || "Failed to update article.");
     } finally {
@@ -165,17 +176,18 @@ export default function EditArticlePage() {
         )}
 
         <div>
-          <Label htmlFor="title">Headline *</Label>
+          <Label htmlFor="title">Headline * (max 255 chars)</Label>
           <Input
             id="title"
             required
+            maxLength={255}
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             className="text-base font-semibold"
           />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
             <Label htmlFor="category">Section *</Label>
             <Select
@@ -189,21 +201,37 @@ export default function EditArticlePage() {
             />
           </div>
           <div>
-            <Label htmlFor="district">Region / District (optional)</Label>
+            <Label htmlFor="district">District (optional)</Label>
             <Select
               id="district"
-              value={districtSlug}
-              onChange={setDistrictSlug}
+              value={districtId}
+              onChange={setDistrictId}
               options={[
-                { value: "none", label: "International / National (No specific district)" },
-                ...districts.map((d) => ({ value: d.slug, label: d.name })),
+                { value: "none", label: "National / No specific district" },
+                ...districtOptions.map((d) => ({
+                  value: String(d.id),
+                  label: d.name,
+                })),
+              ]}
+            />
+          </div>
+          <div>
+            <Label htmlFor="author_label">Author Byline</Label>
+            <Select
+              id="author_label"
+              value={authorLabel}
+              onChange={setAuthorLabel}
+              options={[
+                { value: "", label: "Default" },
+                { value: "REPORTER", label: "নিজস্ব প্রতিবেদক (REPORTER)" },
+                { value: "EDITOR", label: "সম্পাদক (EDITOR)" },
               ]}
             />
           </div>
         </div>
 
         <div>
-          <Label>Featured Photograph</Label>
+          <Label>Featured Image (max 5 MB)</Label>
           {imagePreview || currentImage ? (
             <div className="relative border rounded-lg overflow-hidden bg-neutral-100 max-w-md">
               <img
@@ -226,7 +254,9 @@ export default function EditArticlePage() {
           ) : (
             <label className="flex flex-col items-center justify-center border-2 border-dashed border-neutral-300 hover:border-neutral-400 rounded-lg p-6 cursor-pointer bg-neutral-50/50 hover:bg-neutral-50 transition-colors">
               <ImagePlus className="w-8 h-8 text-neutral-400 mb-2" />
-              <span className="text-sm font-medium text-neutral-700">Select new image</span>
+              <span className="text-sm font-medium text-neutral-700">
+                Select new image (JPG, PNG, WebP · max 5 MB)
+              </span>
               <input
                 type="file"
                 accept={ACCEPTED_IMAGE_TYPES.join(",")}
@@ -247,27 +277,6 @@ export default function EditArticlePage() {
             onChange={(e) => setContent(e.target.value)}
             className="font-serif text-base leading-relaxed"
           />
-        </div>
-
-        <div className="border-t pt-4 space-y-4">
-          <div>
-            <Label htmlFor="ai_summary">AI Summary / At a Glance</Label>
-            <Textarea
-              id="ai_summary"
-              rows={3}
-              value={aiSummary}
-              onChange={(e) => setAiSummary(e.target.value)}
-            />
-          </div>
-          <div>
-            <Label htmlFor="audio_url">Audio Edition URL</Label>
-            <Input
-              id="audio_url"
-              type="url"
-              value={audioFileUrl}
-              onChange={(e) => setAudioFileUrl(e.target.value)}
-            />
-          </div>
         </div>
 
         <div className="flex items-center justify-between border-t pt-4">
@@ -291,7 +300,19 @@ export default function EditArticlePage() {
             Save Changes
           </Button>
 
-          {article?.status === "DRAFT" && (
+          {article?.status !== "DRAFT" && (
+            <Button
+              type="button"
+              variant="outline"
+              disabled={submitting}
+              onClick={(e) => handleUpdate(e, "RECALL")}
+            >
+              <RotateCcw className="w-4 h-4" />
+              Recall to Draft
+            </Button>
+          )}
+
+          {(article?.status === "DRAFT" || article?.status === "REJECTED") && (
             <Button
               type="button"
               variant="secondary"
@@ -312,7 +333,7 @@ export default function EditArticlePage() {
               onClick={(e) => handleUpdate(e, "PUBLISH")}
             >
               <CheckCircle2 className="w-4 h-4" />
-              Publish
+              Approve &amp; Publish
             </Button>
           )}
         </div>

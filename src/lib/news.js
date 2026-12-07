@@ -4,15 +4,21 @@ import { categoryOrder } from "./navigation.js";
 
 export const API_BASE = (
   process.env.NEWS_API_BASE_URL ||
-  "https://newspaper.167.86.79.144.sslip.io"
+  "https://api.padmanews24.com"
 ).replace(/\/+$/, "");
 
-export const TENANT_SLUG = process.env.NEWS_TENANT_SLUG || "padmanews";
+export function unwrapRows(payload) {
+  if (Array.isArray(payload)) return payload;
+  if (payload && Array.isArray(payload.data)) return payload.data;
+  if (payload && Array.isArray(payload.results)) return payload.results;
+  return [];
+}
 
 export async function newsRequest(path, options = {}) {
-  const response = await fetch(`${API_BASE}/api/news/${path}`, {
+  const cleanPath = String(path || "").replace(/^\/+/, "");
+  const response = await fetch(`${API_BASE}/api/news/${cleanPath}`, {
     ...options,
-    headers: { "X-Tenant-Slug": TENANT_SLUG, ...options.headers },
+    headers: { ...options.headers },
     cache: "no-store",
     signal: options.signal || AbortSignal.timeout(12000),
   });
@@ -26,14 +32,14 @@ export async function newsRequest(path, options = {}) {
 
 async function list(path) {
   let data = await newsRequest(path);
-  const rows = Array.isArray(data) ? data : data.results || [];
+  const rows = [...unwrapRows(data)];
   const visited = new Set();
-  while (data.next && !visited.has(data.next)) {
+  while (data?.next && !visited.has(data.next)) {
     visited.add(data.next);
     const next = new URL(data.next, API_BASE);
     if (next.origin !== new URL(API_BASE).origin || !next.pathname.startsWith("/api/news/")) break;
     data = await newsRequest(next.pathname.slice("/api/news/".length) + next.search);
-    rows.push(...(Array.isArray(data) ? data : data.results || []));
+    rows.push(...unwrapRows(data));
   }
   return rows;
 }
@@ -46,14 +52,21 @@ export const getNewsDataset = cache(async () => {
           id: c.id,
           name: c.name,
           slug: c.slug,
+          serial: c.serial ?? null,
           subcategories: [],
         }))
       : [];
-  categories.sort(
-    (a, b) =>
+  categories.sort((a, b) => {
+    const sa = typeof a.serial === "number" ? a.serial : null;
+    const sb = typeof b.serial === "number" ? b.serial : null;
+    if (sa !== null && sb !== null && sa !== sb) return sa - sb;
+    if (sa !== null && sb === null) return -1;
+    if (sa === null && sb !== null) return 1;
+    return (
       (categoryOrder.indexOf(a.slug) < 0 ? 99 : categoryOrder.indexOf(a.slug)) -
       (categoryOrder.indexOf(b.slug) < 0 ? 99 : categoryOrder.indexOf(b.slug))
-  );
+    );
+  });
   const articles =
     results[1].status === "fulfilled"
       ? results[1].value
@@ -104,5 +117,21 @@ export const getCategoryArticles = cache(async (slug, district = "") => {
     };
   } catch {
     return { articles: [], error: true };
+  }
+});
+
+export const getEditorialBoard = cache(async () => {
+  try {
+    return await list("editorial-board/");
+  } catch {
+    return [];
+  }
+});
+
+export const getDistrictsList = cache(async () => {
+  try {
+    return await list("districts/");
+  } catch {
+    return [];
   }
 });

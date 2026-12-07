@@ -226,6 +226,7 @@ export default async function HomePage() {
             </section>
 
             {/* BAND 2: MAIN BODY (8 COLS) + STACKED TOPIC SIDEBAR (4 COLS) */}
+            <PublicAd slot="HOME_IN_FEED" />
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
               {/* LEFT / MAIN 8-COLUMN FLOW */}
               <div className="lg:col-span-8 space-y-7">
@@ -457,6 +458,7 @@ export default async function HomePage() {
                 )}
               </div>
             </div>
+            <PublicAd slot="HOME_BOTTOM" />
           </>
         )}
       </main>

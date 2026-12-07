@@ -14,6 +14,7 @@ export default function CategoriesPage() {
   const [editing, setEditing] = useState(null);
   const [name, setName] = useState("");
   const [slug, setSlug] = useState("");
+  const [serial, setSerial] = useState("");
 
   const load = () => {
     setLoading(true);
@@ -47,28 +48,31 @@ export default function CategoriesPage() {
     setEditing(null);
     setName("");
     setSlug("");
+    setSerial("");
   };
 
   const startEdit = (cat) => {
     setEditing(cat);
-    setName(cat.name);
-    setSlug(cat.slug);
+    setName(cat.name || "");
+    setSlug(cat.slug || "");
+    setSerial(
+      cat.serial !== null && cat.serial !== undefined ? String(cat.serial) : ""
+    );
   };
 
   const onSubmit = async (e) => {
     e.preventDefault();
     setError(null);
+    const payload = {
+      name: name.trim(),
+      ...(slug.trim() ? { slug: slug.trim() } : {}),
+      ...(serial !== "" ? { serial: Number(serial) } : {}),
+    };
     try {
       if (editing) {
-        await categoriesApi.update(editing.slug, {
-          name: name.trim(),
-          slug: slug.trim() || undefined,
-        });
+        await categoriesApi.update(editing.slug, payload);
       } else {
-        await categoriesApi.create({
-          name: name.trim(),
-          slug: slug.trim() || undefined,
-        });
+        await categoriesApi.create(payload);
       }
       reset();
       load();
@@ -92,7 +96,7 @@ export default function CategoriesPage() {
     <AdminLayout>
       <PageHeader
         title="Sections & Categories"
-        description="Create, edit, and organise your publication's editorial sections"
+        description="Create, edit, and order your publication's editorial sections"
       >
         <Button variant="outline" size="sm" onClick={load} disabled={loading}>
           <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin" : ""}`} />
@@ -130,19 +134,32 @@ export default function CategoriesPage() {
             <Input
               id="name"
               required
-              placeholder="e.g. Politics"
+              placeholder="e.g. জাতীয়"
               value={name}
               onChange={(e) => setName(e.target.value)}
             />
           </div>
-          <div>
-            <Label htmlFor="slug">URL Slug (optional)</Label>
-            <Input
-              id="slug"
-              placeholder="e.g. politics"
-              value={slug}
-              onChange={(e) => setSlug(e.target.value)}
-            />
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <Label htmlFor="slug">URL Slug (optional)</Label>
+              <Input
+                id="slug"
+                placeholder="e.g. national"
+                value={slug}
+                onChange={(e) => setSlug(e.target.value)}
+              />
+            </div>
+            <div>
+              <Label htmlFor="serial">Order Serial</Label>
+              <Input
+                id="serial"
+                type="number"
+                min={0}
+                placeholder="e.g. 1"
+                value={serial}
+                onChange={(e) => setSerial(e.target.value)}
+              />
+            </div>
           </div>
           <div className="flex items-center gap-2 pt-2">
             <Button type="submit" className="w-full bg-[#167A37] hover:bg-[#0F5C28]">
@@ -171,7 +188,8 @@ export default function CategoriesPage() {
             <table className="w-full text-left border-collapse text-xs">
               <thead>
                 <tr className="border-b bg-neutral-50/80 text-neutral-600 font-semibold uppercase tracking-wider">
-                  <th className="px-4 py-3">Section (UK Display)</th>
+                  <th className="px-4 py-3 w-16">Serial</th>
+                  <th className="px-4 py-3">Section</th>
                   <th className="px-4 py-3">Slug</th>
                   <th className="px-4 py-3 text-right">Actions</th>
                 </tr>
@@ -179,19 +197,22 @@ export default function CategoriesPage() {
               <tbody className="divide-y divide-neutral-200">
                 {loading ? (
                   <tr>
-                    <td colSpan={3} className="px-4 py-8 text-center text-neutral-400">
+                    <td colSpan={4} className="px-4 py-8 text-center text-neutral-400">
                       Loading…
                     </td>
                   </tr>
                 ) : items.length === 0 ? (
                   <tr>
-                    <td colSpan={3} className="px-4 py-8 text-center text-neutral-400">
+                    <td colSpan={4} className="px-4 py-8 text-center text-neutral-400">
                       No categories created yet.
                     </td>
                   </tr>
                 ) : (
                   items.map((c) => (
                     <tr key={c.id || c.slug} className="hover:bg-neutral-50 transition-colors">
+                      <td className="px-4 py-3 font-mono text-neutral-500">
+                        {c.serial ?? "—"}
+                      </td>
                       <td className="px-4 py-3 font-semibold text-neutral-900">
                         {categoryDisplayName(c.slug, c.name)}
                       </td>

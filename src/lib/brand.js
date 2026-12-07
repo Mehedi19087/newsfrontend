@@ -1,8 +1,5 @@
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "https://padma-news.vercel.app")
+  process.env.NEXT_PUBLIC_SITE_URL || "https://www.padmanews24.com"
 ).replace(/\/+$/, "");
 
 export const BRAND = {

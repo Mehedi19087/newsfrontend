@@ -3,11 +3,9 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import {
   authApi,
-  usersApi,
   getAccessToken,
   setTokens,
   clearTokens,
-  isOwnerRole,
 } from "./api-client.js";
 
 const STORAGE_KEY = "padma_admin_session";
@@ -83,30 +81,26 @@ export function AdminAuthProvider({ children }) {
       setUser(initialUser);
       setLoading(false);
 
-      // Sync real role from backend if access token is present
-      if (initialUser && getAccessToken() && isOwnerRole(initialUser.role)) {
-        usersApi
-          .list()
-          .then((userList) => {
-            if (!active || !Array.isArray(userList)) return;
-            const fresh = userList.find(
-              (u) =>
-                (u.email && u.email.toLowerCase() === initialUser?.email?.toLowerCase()) ||
-                u.id === initialUser?.id
-            );
-            if (fresh && fresh.role) {
-              const freshRole = normalizeRole(fresh.role);
-              const updated = { ...initialUser, ...fresh, role: freshRole };
-              setUser(updated);
-              try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-              } catch {
-                /* noop */
-              }
+      // Sync authenticated profile directly via GET /api/accounts/me/
+      if (initialUser && getAccessToken()) {
+        authApi
+          .me()
+          .then((me) => {
+            if (!active || !me || typeof me !== "object") return;
+            const updated = {
+              ...initialUser,
+              ...me,
+              role: normalizeRole(me.role || initialUser.role),
+            };
+            setUser(updated);
+            try {
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+            } catch {
+              /* noop */
             }
           })
           .catch(() => {
-            /* noop if non-owner endpoint fetch fails */
+            /* keep session graceful if offline */
           });
       }
     });

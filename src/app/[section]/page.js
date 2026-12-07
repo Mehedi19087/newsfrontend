@@ -4,6 +4,7 @@ import Header from "@/components/common/Header";
 import Footer from "@/components/common/Footer";
 import JsonLd from "@/components/seo/JsonLd";
 import { BRAND, SITE_URL } from "@/lib/brand";
+import { getEditorialBoard } from "@/lib/news";
 
 const PAGES = {
   about: {
@@ -91,6 +92,9 @@ export default async function InfoSectionPage({ params }) {
   const page = PAGES[section];
   if (!page) notFound();
 
+  const boardMembers =
+    section === "about" ? await getEditorialBoard() : [];
+
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -117,6 +121,45 @@ export default async function InfoSectionPage({ params }) {
               <p key={i}>{line}</p>
             ))}
           </div>
+
+          {boardMembers.length > 0 && (
+            <section
+              aria-label="সম্পাদকমণ্ডলী"
+              className="mt-8 pt-6 border-t border-[#e2e6e2] dark:border-[#24303e]"
+            >
+              <h2 className="font-display-bn text-xl font-extrabold text-[#167A37] dark:text-[#4ade80] mb-4">
+                সম্পাদকমণ্ডলী (Editorial Board)
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                {boardMembers.map((m) => (
+                  <div
+                    key={m.id || m.name}
+                    className="rounded-lg border border-[#e2e6e2] dark:border-[#24303e] bg-[#faf9f5] dark:bg-[#17212c] p-4"
+                  >
+                    {m.role && (
+                      <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#DC2626]">
+                        {m.role}
+                      </span>
+                    )}
+                    <h3 className="font-display-bn text-base font-bold text-[#111827] dark:text-white mt-0.5">
+                      {m.name}
+                    </h3>
+                    {m.title && (
+                      <p className="text-xs font-semibold text-[#167A37] dark:text-[#4ade80]">
+                        {m.title}
+                      </p>
+                    )}
+                    {(m.org || m.extra) && (
+                      <p className="mt-1 text-xs text-[#4b5563] dark:text-gray-400">
+                        {[m.org, m.extra].filter(Boolean).join(" · ")}
+                      </p>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
           <div className="mt-8 pt-6 border-t border-[#e2e6e2] dark:border-[#24303e]">
             <Link
               href="/"

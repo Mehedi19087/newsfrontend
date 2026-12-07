@@ -9,6 +9,7 @@ import {
   FileText,
   Clock,
   FolderTree,
+  Users2,
   Megaphone,
   BarChart3,
   Users,
@@ -17,7 +18,6 @@ import {
   X,
   ExternalLink,
 } from "lucide-react";
-import { FacebookIcon } from "@/components/common/SocialIcons.jsx";
 import { useAdminAuth } from "@/lib/admin-auth.js";
 import { clearTokens, isOwnerRole } from "@/lib/api-client.js";
 
@@ -27,7 +27,7 @@ const BASE_NAV = [
   { href: "/admin/articles/pending", label: "Pending Approval", icon: Clock },
   { href: "/admin/articles/new", label: "New Article", icon: FilePlus2 },
   { href: "/admin/categories", label: "Categories", icon: FolderTree },
-  { href: "/admin/facebook", label: "Facebook Automation", icon: FacebookIcon },
+  { href: "/admin/editorial-board", label: "Editorial Board", icon: Users2 },
   { href: "/admin/ads", label: "Advertisements", icon: Megaphone },
   { href: "/admin/analytics", label: "Analytics", icon: BarChart3 },
 ];

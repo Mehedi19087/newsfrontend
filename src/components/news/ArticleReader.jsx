@@ -11,7 +11,7 @@ import {
   Volume2,
   RotateCcw,
 } from "lucide-react";
-import { plainParagraphs, safeUrl } from "@/lib/news-format";
+import { inferReferrerType, plainParagraphs, safeUrl } from "@/lib/news-format";
 import { toBanglaDigits } from "@/lib/brand";
 
 export function formatTime(value) {
@@ -58,10 +58,15 @@ export default function ArticleReader({
 
   useEffect(() => {
     const controller = new AbortController();
+    const referrerUrl = document.referrer || "";
+    const referrer = inferReferrerType(referrerUrl);
     fetch(`/api/news/articles/${encodeURIComponent(id)}/view`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ referrer_url: document.referrer }),
+      body: JSON.stringify({
+        referrer,
+        ...(referrerUrl ? { referrer_url: referrerUrl } : {}),
+      }),
       signal: controller.signal,
     }).catch(() => {});
     return () => controller.abort();

@@ -1,20 +1,21 @@
-// Admin REST API client for PADMA NEWS.
-// Works with process.env.NEWS_API_BASE_URL and process.env.NEWS_TENANT_SLUG.
+// Admin & Staff REST API client for PADMA NEWS 24 (https://api.padmanews24.com)
 
 export const API_BASE = (
   process.env.NEXT_PUBLIC_NEWS_API_BASE_URL ||
   process.env.NEWS_API_BASE_URL ||
-  "https://newspaper.167.86.79.144.sslip.io"
+  "https://api.padmanews24.com"
 ).replace(/\/+$/, "");
-
-export const TENANT_SLUG =
-  process.env.NEXT_PUBLIC_NEWS_TENANT_SLUG ||
-  process.env.NEWS_TENANT_SLUG ||
-  "padmanews";
 
 const TOKEN_KEY = "padma_access_token";
 const REFRESH_KEY = "padma_refresh_token";
 const USER_KEY = "padma_admin_session";
+
+export function unwrapList(payload) {
+  if (Array.isArray(payload)) return payload;
+  if (payload && Array.isArray(payload.data)) return payload.data;
+  if (payload && Array.isArray(payload.results)) return payload.results;
+  return [];
+}
 
 export function getAccessToken() {
   try {
@@ -59,7 +60,6 @@ async function refreshAccessToken(refreshToken) {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "X-Tenant-Slug": TENANT_SLUG,
     },
     body: JSON.stringify({ refresh: refreshToken }),
   });
@@ -67,7 +67,11 @@ async function refreshAccessToken(refreshToken) {
   const text = await response.text();
   const data = text ? safeJson(text) : null;
   if (!response.ok || !data || typeof data !== "object" || !("access" in data)) {
-    throw new ApiError("Your session has expired. Please sign in again.", response.status || 401, data);
+    throw new ApiError(
+      "Your session has expired. Please sign in again.",
+      response.status || 401,
+      data
+    );
   }
 
   setTokens(data.access, data.refresh);
@@ -77,7 +81,6 @@ async function refreshAccessToken(refreshToken) {
 export async function apiFetch(path, opts = {}) {
   const { auth = false, isForm = false, headers, ...rest } = opts;
   const h = { ...(headers || {}) };
-  h["X-Tenant-Slug"] = TENANT_SLUG;
   if (!isForm) h["Content-Type"] = "application/json";
   if (auth) {
     const t = getAccessToken();
@@ -89,7 +92,8 @@ export async function apiFetch(path, opts = {}) {
   const data = text ? safeJson(text) : null;
 
   if (res.status === 401 && auth && !path.includes("/token/refresh/")) {
-    const refreshToken = typeof window !== "undefined" ? localStorage.getItem(REFRESH_KEY) : null;
+    const refreshToken =
+      typeof window !== "undefined" ? localStorage.getItem(REFRESH_KEY) : null;
     if (refreshToken) {
       if (!tokenRefreshPromise) {
         tokenRefreshPromise = refreshAccessToken(refreshToken);
@@ -112,7 +116,7 @@ export async function apiFetch(path, opts = {}) {
       const retryData = retryText ? safeJson(retryText) : null;
       if (!retryRes.ok) {
         throw new ApiError(
-          retryRes.statusText || `HTTP ${retryRes.status}`,
+          extractErrorMessage(retryData, retryRes.statusText || `HTTP ${retryRes.status}`),
           retryRes.status,
           retryData
         );
@@ -161,7 +165,13 @@ function safeJson(t) {
 export function isEditorRole(role) {
   if (!role) return false;
   const r = String(role).toUpperCase();
-  return r === "OWNER" || r === "ADMIN" || r === "SUPERADMIN" || r === "EIC" || r === "EDITOR";
+  return (
+    r === "OWNER" ||
+    r === "ADMIN" ||
+    r === "SUPERADMIN" ||
+    r === "EIC" ||
+    r === "EDITOR"
+  );
 }
 
 export function isOwnerRole(role) {
@@ -179,7 +189,7 @@ function qs(params) {
   return s ? `?${s}` : "";
 }
 
-// ---------- Auth APIs ----------
+// ---------- Auth APIs (/api/accounts/) ----------
 export const authApi = {
   login: (email, password) =>
     apiFetch("/api/accounts/login/", {
@@ -192,34 +202,41 @@ export const authApi = {
       body: JSON.stringify({ email, password }),
       signal,
     }),
-  verifyOtp: (email, otp) =>
-    apiFetch("/api/accounts/verify-otp/", {
+  staffSignup: (payload, signal) =>
+    apiFetch("/api/accounts/staff/signup/", {
       method: "POST",
-      body: JSON.stringify({ email, otp }),
+      body: JSON.stringify(payload),
+      signal,
     }),
   me: () => apiFetch("/api/accounts/me/", { auth: true }),
 };
 
-// ---------- Users APIs ----------
+// ---------- Users APIs (/api/accounts/users/) ----------
 export const usersApi = {
-  list: () => apiFetch("/api/accounts/users/", { auth: true }),
-  create: (data) =>
-    apiFetch("/api/accounts/users/", {
+  list: async (params = {}) => {
+    const res = await apiFetch(`/api/accounts/users/${qs(params)}`, { auth: true });
+    return unwrapList(res);
+  },
+  pending: async () => {
+    const res = await apiFetch("/api/accounts/users/pending/", { auth: true });
+    return unwrapList(res);
+  },
+  approve: (id) =>
+    apiFetch(`/api/accounts/users/${id}/approve/`, {
       method: "POST",
-      body: JSON.stringify(data),
       auth: true,
     }),
-  updateRole: (id, role) =>
+  updateRole: (id, role, area) =>
     apiFetch(`/api/accounts/users/${id}/role/`, {
       method: "PATCH",
-      body: JSON.stringify({ role }),
+      body: JSON.stringify(area !== undefined ? { role, area } : { role }),
       auth: true,
     }),
 };
 
-// ---------- Categories APIs ----------
+// ---------- Categories APIs (/api/news/categories/) ----------
 export const categoriesApi = {
-  list: () => apiFetch("/api/news/categories/"),
+  list: async () => unwrapList(await apiFetch("/api/news/categories/")),
   create: (data) =>
     apiFetch("/api/news/categories/", {
       method: "POST",
@@ -240,11 +257,40 @@ export const categoriesApi = {
     }),
 };
 
-// ---------- Articles APIs ----------
+// ---------- Districts APIs (/api/news/districts/) ----------
+export const districtsApi = {
+  list: async () => unwrapList(await apiFetch("/api/news/districts/")),
+};
+
+// ---------- Editorial Board APIs (/api/news/editorial-board/) ----------
+export const editorialBoardApi = {
+  list: async () => unwrapList(await apiFetch("/api/news/editorial-board/")),
+  get: (id) => apiFetch(`/api/news/editorial-board/${id}/`),
+  create: (data) =>
+    apiFetch("/api/news/editorial-board/", {
+      method: "POST",
+      body: JSON.stringify(data),
+      auth: true,
+    }),
+  update: (id, data) =>
+    apiFetch(`/api/news/editorial-board/${id}/`, {
+      method: "PATCH",
+      body: JSON.stringify(data),
+      auth: true,
+    }),
+  remove: (id) =>
+    apiFetch(`/api/news/editorial-board/${id}/`, {
+      method: "DELETE",
+      auth: true,
+    }),
+};
+
+// ---------- Articles APIs (/api/news/articles/) ----------
 export const articlesApi = {
-  list: (params = {}) => apiFetch(`/api/news/articles/${qs(params)}`),
+  list: async (params = {}) => unwrapList(await apiFetch(`/api/news/articles/${qs(params)}`)),
   getPublic: (slug) => apiFetch(`/api/news/articles/${encodeURIComponent(slug)}/`),
-  get: (slug) => apiFetch(`/api/news/articles/${encodeURIComponent(slug)}/`, { auth: true }),
+  get: (slug) =>
+    apiFetch(`/api/news/articles/${encodeURIComponent(slug)}/`, { auth: true }),
   create: (data) =>
     apiFetch("/api/news/articles/", {
       method: "POST",
@@ -286,10 +332,10 @@ export const articlesApi = {
       method: "POST",
       auth: true,
     }),
-  reject: (slug, feedback) =>
+  reject: (slug, rejection_feedback) =>
     apiFetch(`/api/news/articles/${encodeURIComponent(slug)}/reject/`, {
       method: "POST",
-      body: JSON.stringify({ feedback }),
+      body: JSON.stringify({ rejection_feedback }),
       auth: true,
     }),
   recall: (slug) =>
@@ -297,34 +343,32 @@ export const articlesApi = {
       method: "POST",
       auth: true,
     }),
-  trackView: (slug, referrer_url = "") =>
-    apiFetch(`/api/news/articles/${encodeURIComponent(slug)}/view/`, {
+  trackView: (slug, payload = {}) => {
+    const body =
+      typeof payload === "string"
+        ? { referrer: "DIRECT", referrer_url: payload }
+        : { referrer: payload.referrer || "DIRECT", ...(payload.referrer_url ? { referrer_url: payload.referrer_url } : {}) };
+    return apiFetch(`/api/news/articles/${encodeURIComponent(slug)}/view/`, {
       method: "POST",
-      body: JSON.stringify({ referrer_url }),
-    }).catch(() => null),
-  editorList: (status) =>
-    apiFetch(`/api/news/editor/articles/${status ? `?status=${status}` : ""}`, {
-      auth: true,
-    }),
-  importRss: (data = {}) =>
-    apiFetch("/api/news/articles/import-rss/", {
-      method: "POST",
-      body: JSON.stringify(data),
-      auth: true,
-      signal: AbortSignal.timeout(15000),
-    }),
-  importRssStatus: (id) =>
-    apiFetch(`/api/news/articles/import-rss/${encodeURIComponent(id)}/`, {
-      auth: true,
-      signal: AbortSignal.timeout(15000),
-    }),
+      body: JSON.stringify(body),
+    }).catch(() => null);
+  },
+  editorList: async (status, extra = {}) => {
+    const params = { ...(status ? { status } : {}), ...extra };
+    return unwrapList(
+      await apiFetch(`/api/news/editor/articles/${qs(params)}`, { auth: true })
+    );
+  },
 };
 
-// ---------- Ads APIs ----------
+// ---------- Ads APIs (/api/news/ads/) ----------
 export const adsApi = {
-  adminList: (slot) =>
-    apiFetch(`/api/news/ads/${slot ? `?slot=${slot}` : ""}`, { auth: true }),
-  list: (slot) => apiFetch(`/api/news/ads/${slot ? `?slot=${slot}` : ""}`),
+  adminList: async (slot) => {
+    const query = qs({ all: "true", ...(slot ? { slot } : {}) });
+    return unwrapList(await apiFetch(`/api/news/ads/${query}`, { auth: true }));
+  },
+  list: async (slot) =>
+    unwrapList(await apiFetch(`/api/news/ads/${qs(slot ? { slot } : {})}`)),
   get: (id) => apiFetch(`/api/news/ads/${id}/`),
   create: (data) =>
     apiFetch("/api/news/ads/", {
@@ -361,35 +405,33 @@ export const adsApi = {
     }).catch(() => null),
 };
 
-// ---------- Analytics APIs ----------
+// ---------- Analytics APIs (/api/news/analytics/) ----------
 export const analyticsApi = {
   overview: (r = {}) =>
     apiFetch(`/api/news/analytics/overview/${qs(r)}`, { auth: true }),
-  articles: (r = {}) =>
-    apiFetch(`/api/news/analytics/articles/${qs(r)}`, { auth: true }),
-  reporters: (r = {}) =>
-    apiFetch(`/api/news/analytics/reporters/${qs(r)}`, { auth: true }),
-  referrers: (r = {}) =>
-    apiFetch(`/api/news/analytics/referrers/${qs(r)}`, { auth: true }),
-  categories: (r = {}) =>
-    apiFetch(`/api/news/analytics/categories/${qs(r)}`, { auth: true }),
+  articles: async (r = {}) =>
+    unwrapList(await apiFetch(`/api/news/analytics/articles/${qs(r)}`, { auth: true })),
+  reporters: async (r = {}) =>
+    unwrapList(await apiFetch(`/api/news/analytics/reporters/${qs(r)}`, { auth: true })),
+  referrers: async (r = {}) =>
+    unwrapList(await apiFetch(`/api/news/analytics/referrers/${qs(r)}`, { auth: true })),
+  categories: async (r = {}) =>
+    unwrapList(await apiFetch(`/api/news/analytics/categories/${qs(r)}`, { auth: true })),
 };
 
-// ---------- Facebook APIs ----------
+// ---------- Optional Facebook APIs (guarded if enabled on backend) ----------
 export const facebookApi = {
   getAuthUrl: () => apiFetch("/api/news/facebook/connect/", { auth: true }),
-  getPages: () => apiFetch("/api/news/facebook/pages/", { auth: true }),
+  getPages: async () => unwrapList(await apiFetch("/api/news/facebook/pages/", { auth: true })),
   connectWithToken: (data) =>
     apiFetch("/api/news/facebook/pages/", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
       auth: true,
     }),
   updatePage: (id, data) =>
     apiFetch(`/api/news/facebook/pages/${id}/`, {
       method: "PATCH",
-      headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
       auth: true,
     }),
@@ -399,14 +441,13 @@ export const facebookApi = {
       auth: true,
     }),
   generatePhotocard: (slug) =>
-    apiFetch(`/api/news/articles/${slug}/photocard/`, {
+    apiFetch(`/api/news/articles/${encodeURIComponent(slug)}/photocard/`, {
       method: "POST",
       auth: true,
     }),
   publishToFacebook: (slug, pageId) =>
-    apiFetch(`/api/news/articles/${slug}/facebook-publish/`, {
+    apiFetch(`/api/news/articles/${encodeURIComponent(slug)}/facebook-publish/`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
       body: JSON.stringify(pageId ? { page_id: pageId } : {}),
       auth: true,
     }),

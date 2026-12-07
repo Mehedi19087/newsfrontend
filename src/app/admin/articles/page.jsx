@@ -17,6 +17,7 @@ import {
   Trash2,
   CheckCircle,
   XCircle,
+  RotateCcw,
   AlertCircle,
 } from "lucide-react";
 
@@ -144,6 +145,20 @@ function ArticlesContent() {
     }
   };
 
+  const handleRecall = async (slug) => {
+    setProcessingSlug(slug);
+    try {
+      await articlesApi.recall(slug);
+      setSuccessMsg("Article recalled to Drafts.");
+      setTimeout(() => setSuccessMsg(null), 3000);
+      fetchArticles();
+    } catch (err) {
+      alert(err.message || "Failed to recall article.");
+    } finally {
+      setProcessingSlug(null);
+    }
+  };
+
   const filtered = items.filter((a) => {
     if (!searchQuery.trim()) return true;
     const q = searchQuery.toLowerCase();
@@ -151,6 +166,8 @@ function ArticlesContent() {
       a.title?.toLowerCase().includes(q) ||
       a.category?.name?.toLowerCase().includes(q) ||
       categoryDisplayName(a.category?.slug, a.category?.name).toLowerCase().includes(q) ||
+      a.author_email?.toLowerCase().includes(q) ||
+      a.author_name?.toLowerCase().includes(q) ||
       a.author?.email?.toLowerCase().includes(q)
     );
   });
@@ -247,7 +264,10 @@ function ArticlesContent() {
                     [article.author?.first_name, article.author?.last_name]
                       .filter(Boolean)
                       .join(" ") ||
+                    article.author_name ||
+                    article.author_email ||
                     article.author?.email ||
+                    article.author_label_display ||
                     "Staff";
                   return (
                     <tr key={article.id} className="hover:bg-neutral-50 transition-colors">
@@ -266,9 +286,9 @@ function ArticlesContent() {
                       </td>
                       <td className="px-4 py-3 text-neutral-600 whitespace-nowrap">
                         <span className="font-medium text-neutral-800">{authorName}</span>
-                        {article.author?.role && (
+                        {(article.author_label_display || article.author?.role) && (
                           <span className="block text-[10px] text-neutral-400">
-                            {article.author.role}
+                            {article.author_label_display || article.author?.role}
                           </span>
                         )}
                       </td>
@@ -323,6 +343,17 @@ function ArticlesContent() {
                               </button>
                             </>
                           )}
+                          {article.status !== "DRAFT" && (
+                            <button
+                              type="button"
+                              title="Recall to Drafts"
+                              onClick={() => handleRecall(article.slug)}
+                              disabled={processingSlug === article.slug}
+                              className="p-1.5 text-neutral-500 hover:text-[#167A37] rounded hover:bg-emerald-50"
+                            >
+                              <RotateCcw className="w-4 h-4" />
+                            </button>
+                          )}
                           <button
                             type="button"
                             title="Delete"
@@ -359,9 +390,9 @@ function ArticlesContent() {
       >
         {previewArticle && (
           <div className="space-y-4 text-xs text-neutral-700">
-            {previewArticle.featured_image_url && (
+            {(previewArticle.featured_image || previewArticle.featured_image_url) && (
               <img
-                src={previewArticle.featured_image_url}
+                src={previewArticle.featured_image || previewArticle.featured_image_url}
                 alt=""
                 className="w-full h-48 object-cover rounded border"
               />
@@ -371,7 +402,11 @@ function ArticlesContent() {
                 <strong>Author:</strong>{" "}
                 {[previewArticle.author?.first_name, previewArticle.author?.last_name]
                   .filter(Boolean)
-                  .join(" ") || previewArticle.author?.email}
+                  .join(" ") ||
+                  previewArticle.author_name ||
+                  previewArticle.author_email ||
+                  previewArticle.author?.email ||
+                  previewArticle.author_label_display}
               </p>
               <p>
                 <strong>Status:</strong> {previewArticle.status}
